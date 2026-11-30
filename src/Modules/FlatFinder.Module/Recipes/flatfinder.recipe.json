@@ -1,0 +1,3512 @@
+{
+  "name": "StudentFlatFinder",
+  "displayName": "Student Flat Finder",
+  "description": "Budapest student housing board: listings, landlords, moderated reviews, viewing requests, EN/HU. Semester project (GN2THR).",
+  "author": "Mahmoud Eid (GN2THR)",
+  "website": "https://uni-obuda.hu",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [
+    "default"
+  ],
+  "tags": [
+    "flatfinder",
+    "students",
+    "housing"
+  ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.BackgroundTasks",
+        "OrchardCore.Admin",
+        "OrchardCore.AdminMenu",
+        "OrchardCore.Alias",
+        "OrchardCore.AuditTrail",
+        "OrchardCore.Autoroute",
+        "OrchardCore.ContentFields",
+        "OrchardCore.ContentFields.Indexing.SQL",
+        "OrchardCore.ContentLocalization",
+        "OrchardCore.ContentLocalization.ContentCulturePicker",
+        "OrchardCore.ContentPreview",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Deployment",
+        "OrchardCore.Diagnostics",
+        "OrchardCore.DynamicCache",
+        "OrchardCore.Features",
+        "OrchardCore.Flows",
+        "OrchardCore.Forms",
+        "OrchardCore.HomeRoute",
+        "OrchardCore.Html",
+        "OrchardCore.Indexing",
+        "OrchardCore.Layers",
+        "OrchardCore.Liquid",
+        "OrchardCore.Lists",
+        "OrchardCore.Localization",
+        "OrchardCore.Lucene",
+        "OrchardCore.Media",
+        "OrchardCore.Menu",
+        "OrchardCore.Navigation",
+        "OrchardCore.Placements",
+        "OrchardCore.Queries",
+        "OrchardCore.Queries.Sql",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Rules",
+        "OrchardCore.Search",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Shortcodes",
+        "OrchardCore.Shortcodes.Templates",
+        "OrchardCore.Taxonomies",
+        "OrchardCore.Templates",
+        "OrchardCore.Tenants",
+        "OrchardCore.Themes",
+        "OrchardCore.Title",
+        "OrchardCore.Users",
+        "OrchardCore.Users.AuditTrail",
+        "OrchardCore.Users.Registration",
+        "OrchardCore.Widgets",
+        "OrchardCore.Workflows",
+        "OrchardCore.Workflows.Http",
+        "FlatFinder.Module",
+        "FlatFinder.Theme",
+        "TheAdmin",
+        "SafeMode"
+      ]
+    },
+    {
+      "name": "themes",
+      "admin": "TheAdmin",
+      "site": "FlatFinder.Theme"
+    },
+    {
+      "name": "settings",
+      "HomeRoute": {
+        "Action": "Display",
+        "Controller": "Item",
+        "Area": "OrchardCore.Contents",
+        "ContentItemId": "rsufiwqmi5pemzsbjfyw5r27za"
+      },
+      "LayerSettings": {
+        "Zones": [
+          "Header",
+          "CallToAction",
+          "Content",
+          "Sidebar",
+          "Footer"
+        ]
+      },
+      "LocalizationSettings": {
+        "DefaultCulture": "en-US",
+        "SupportedCultures": [
+          "en-US",
+          "hu-HU"
+        ],
+        "FallBackToParentCulture": true
+      },
+      "ContentCulturePickerSettings": {
+        "RedirectToHomepage": false,
+        "SetCookie": true
+      },
+      "ContentRequestCultureProviderSettings": {
+        "SetCookie": true
+      },
+      "RegistrationSettings": {
+        "UsersMustValidateEmail": false,
+        "UsersAreModerated": false,
+        "UseSiteTheme": true
+      },
+      "LoginSettings": {
+        "UseSiteTheme": true,
+        "AllowRememberMe": true
+      },
+      "ContentAuditTrailSettings": {
+        "AllowedContentTypes": [
+          "Listing",
+          "Landlord",
+          "Review"
+        ]
+      }
+    },
+    {
+      "name": "Roles",
+      "Roles": [
+        {
+          "Name": "Student",
+          "Description": "Students looking for a flat. Can write reviews and request viewings.",
+          "Permissions": [
+            "ViewContent",
+            "SubmitReviews",
+            "RequestViewings",
+            "QueryIndex_Search"
+          ]
+        },
+        {
+          "Name": "Landlord",
+          "Description": "Landlords. Can create and manage only their own listings.",
+          "Permissions": [
+            "AccessAdminPanel",
+            "ViewContent",
+            "ListContent_Listing",
+            "EditOwn_Listing",
+            "PublishOwn_Listing",
+            "DeleteOwn_Listing",
+            "PreviewOwn_Listing",
+            "ViewOwn_Listing",
+            "ManageOwnMediaContent",
+            "ViewMediaContent",
+            "RequestViewings",
+            "QueryIndex_Search",
+            "ViewAdminMenu_Flat Finder"
+          ]
+        },
+        {
+          "Name": "Moderator",
+          "Description": "Approves student reviews and reads viewing requests and contact messages.",
+          "Permissions": [
+            "AccessAdminPanel",
+            "ViewContent",
+            "ModerateReviews",
+            "ListContent_Review",
+            "View_Review",
+            "Edit_Review",
+            "Publish_Review",
+            "Delete_Review",
+            "Preview_Review",
+            "ListContent_ViewingRequest",
+            "View_ViewingRequest",
+            "ListContent_ContactMessage",
+            "View_ContactMessage",
+            "ViewAuditTrail",
+            "QueryIndex_Search",
+            "ViewAdminMenu_Flat Finder"
+          ]
+        },
+        {
+          "Name": "Anonymous",
+          "Description": "Anonymous role",
+          "Permissions": [
+            "ViewContent",
+            "QueryIndex_Search"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Listing",
+          "DisplayName": "Listing",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "listings/{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "ListingPart",
+              "Name": "ListingPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "Listing",
+              "Name": "Listing",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4",
+                  "Editor": "Wysiwyg",
+                  "DisplayName": "Description"
+                }
+              }
+            },
+            {
+              "PartName": "AuditTrailPart",
+              "Name": "AuditTrailPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Landlord",
+          "DisplayName": "Landlord",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "landlords/{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "Landlord",
+              "Name": "Landlord",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3",
+                  "Editor": "Wysiwyg",
+                  "DisplayName": "About the landlord"
+                }
+              }
+            },
+            {
+              "PartName": "AuditTrailPart",
+              "Name": "AuditTrailPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Review",
+          "DisplayName": "Review",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Review",
+              "Name": "Review",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AuditTrailPart",
+              "Name": "AuditTrailPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ViewingRequest",
+          "DisplayName": "Viewing Request",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "ViewingRequest",
+              "Name": "ViewingRequest",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactMessage",
+          "DisplayName": "Contact Message",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Listable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "ContactMessage",
+              "Name": "ContactMessage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "District",
+          "DisplayName": "District",
+          "Settings": {
+            "ContentTypeSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "District",
+              "Name": "District",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Amenity",
+          "DisplayName": "Amenity",
+          "Settings": {
+            "ContentTypeSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "Amenity",
+              "Name": "Amenity",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Page",
+          "DisplayName": "Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": true
+                }
+              }
+            },
+            {
+              "PartName": "Page",
+              "Name": "Page",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "FlowPart",
+              "Name": "FlowPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "LocalizationPart",
+              "Name": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HousingGuide",
+          "DisplayName": "Housing Guide",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            },
+            {
+              "PartName": "HousingGuide",
+              "Name": "HousingGuide",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "ListPart",
+              "Name": "ListPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                },
+                "ListPartSettings": {
+                  "PageSize": 10,
+                  "ContainedContentTypes": [
+                    "GuideArticle"
+                  ]
+                }
+              }
+            },
+            {
+              "PartName": "BagPart",
+              "Name": "Faq",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "5",
+                  "DisplayName": "FAQ",
+                  "Description": "Frequently asked questions shown next to the articles."
+                },
+                "BagPartSettings": {
+                  "ContainedContentTypes": [
+                    "FaqItem"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GuideArticle",
+          "DisplayName": "Guide Article",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | container | display_text | slugify }}/{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FaqItem",
+          "DisplayName": "FAQ Item",
+          "Settings": {
+            "ContentTypeSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "RawHtml",
+          "DisplayName": "Raw Html",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "Stereotype": "Widget"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "RawHtml",
+              "Name": "RawHtml",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Paragraph",
+          "DisplayName": "Paragraph",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "Stereotype": "Widget"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Paragraph",
+              "Name": "Paragraph",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "LiquidWidget",
+          "DisplayName": "Liquid Widget",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true,
+              "Stereotype": "Widget"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LiquidPart",
+              "Name": "LiquidPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "Listing",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "MediaField",
+              "Name": "Photos",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Photos",
+                  "Position": "0"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": true,
+                  "AllowMediaText": false,
+                  "Hint": "The first photo is used as the cover image."
+                }
+              }
+            },
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "Landlord",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Landlord",
+                  "Position": "1"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "Required": true,
+                  "DisplayedContentTypes": [
+                    "Landlord"
+                  ]
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "District",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "District",
+                  "Position": "2"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+                  "Unique": true,
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Amenities",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Amenities",
+                  "Position": "3"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+                  "Unique": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Landlord",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "MediaField",
+              "Name": "Photo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Photo",
+                  "Position": "0"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowMediaText": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Phone",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Phone",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Email",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Email",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Shown on the public profile."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Review",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "Landlord",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Landlord",
+                  "Position": "0"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "Required": true,
+                  "DisplayedContentTypes": [
+                    "Landlord"
+                  ]
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "Rating",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Rating (1-5)",
+                  "Position": "1"
+                },
+                "NumericFieldSettings": {
+                  "Minimum": 1,
+                  "Maximum": 5,
+                  "Scale": 0,
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Comment",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Comment",
+                  "Position": "2",
+                  "Editor": "TextArea"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "ReviewerName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Reviewer",
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ViewingRequest",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "Listing",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Listing",
+                  "Position": "0"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayedContentTypes": [
+                    "Listing"
+                  ]
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "VisitorName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Name",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "VisitorEmail",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Email",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "DateField",
+              "Name": "PreferredDate",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Preferred date",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Message",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Message",
+                  "Position": "4",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactMessage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "SenderName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Name",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "SenderEmail",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Email",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Message",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Message",
+                  "Position": "2",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Page",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "BooleanField",
+              "Name": "HideTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Hide title",
+                  "Position": "0"
+                },
+                "BooleanFieldSettings": {
+                  "Label": "Hide the page title (e.g. on the homepage)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HousingGuide",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "MediaField",
+              "Name": "Image",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Banner image",
+                  "Position": "0"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Paragraph",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Content",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Content",
+                  "Position": "0",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "RawHtml",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Content",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Content",
+                  "Position": "0",
+                  "Editor": "Multiline"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "Files": [
+        {
+          "TargetPath": "guide-hero.jpg",
+          "SourcePath": "Media/guide-hero.jpg"
+        },
+        {
+          "TargetPath": "home-hero.jpg",
+          "SourcePath": "Media/home-hero.jpg"
+        },
+        {
+          "TargetPath": "jozsefvaros-room-1.jpg",
+          "SourcePath": "Media/jozsefvaros-room-1.jpg"
+        },
+        {
+          "TargetPath": "jozsefvaros-room-2.jpg",
+          "SourcePath": "Media/jozsefvaros-room-2.jpg"
+        },
+        {
+          "TargetPath": "landlord-anna.jpg",
+          "SourcePath": "Media/landlord-anna.jpg"
+        },
+        {
+          "TargetPath": "landlord-peter.jpg",
+          "SourcePath": "Media/landlord-peter.jpg"
+        },
+        {
+          "TargetPath": "obuda-room-1.jpg",
+          "SourcePath": "Media/obuda-room-1.jpg"
+        },
+        {
+          "TargetPath": "obuda-room-2.jpg",
+          "SourcePath": "Media/obuda-room-2.jpg"
+        },
+        {
+          "TargetPath": "terezvaros-flat-1.jpg",
+          "SourcePath": "Media/terezvaros-flat-1.jpg"
+        },
+        {
+          "TargetPath": "terezvaros-flat-2.jpg",
+          "SourcePath": "Media/terezvaros-flat-2.jpg"
+        },
+        {
+          "TargetPath": "ujbuda-studio-1.jpg",
+          "SourcePath": "Media/ujbuda-studio-1.jpg"
+        },
+        {
+          "TargetPath": "ujbuda-studio-2.jpg",
+          "SourcePath": "Media/ujbuda-studio-2.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "Users": [
+        {
+          "UserId": "nvecboyu51knao8dxanrwg7nyj",
+          "UserName": "anna",
+          "Email": "anna@flatfinder.local",
+          "EmailConfirmed": true,
+          "IsEnabled": true,
+          "NormalizedUserName": "ANNA",
+          "NormalizedEmail": "ANNA@FLATFINDER.LOCAL",
+          "PasswordHash": "AQAAAAIAAYagAAAAEOhMog8cqqOAEi/xqL29yIpo6gph/2edChP5bFQkX0xk+80LmA8BXAvy8GGwj5rMRQ==",
+          "SecurityStamp": "MWJOIJ0R704AJX9K0RQMYT8VBG",
+          "IsLockoutEnabled": true,
+          "AccessFailedCount": 0,
+          "RoleNames": [
+            "Landlord"
+          ]
+        },
+        {
+          "UserId": "nog51nd3l9qjzywdesvyjzrvhm",
+          "UserName": "peter",
+          "Email": "peter@flatfinder.local",
+          "EmailConfirmed": true,
+          "IsEnabled": true,
+          "NormalizedUserName": "PETER",
+          "NormalizedEmail": "PETER@FLATFINDER.LOCAL",
+          "PasswordHash": "AQAAAAIAAYagAAAAEBjX3rk4uyEsRqX86G/Dp1KG7rvmyQZZd9qTulcQ8lDXNQwmo3PEFEzaqRTRGTlUgA==",
+          "SecurityStamp": "4OK2NO7OHZ6008P54S6OKSLY9U",
+          "IsLockoutEnabled": true,
+          "AccessFailedCount": 0,
+          "RoleNames": [
+            "Landlord"
+          ]
+        },
+        {
+          "UserId": "r14j9jepy308brzf6mdwcg4q8z",
+          "UserName": "student",
+          "Email": "student@flatfinder.local",
+          "EmailConfirmed": true,
+          "IsEnabled": true,
+          "NormalizedUserName": "STUDENT",
+          "NormalizedEmail": "STUDENT@FLATFINDER.LOCAL",
+          "PasswordHash": "AQAAAAIAAYagAAAAEOQDSRdBzqHbnB66hsx8/LLzuCyrLg/R1joYiDiHhsGwfXDukw1731G8DSxzdF+28A==",
+          "SecurityStamp": "UHUUKYGZLH8VYEKPE35YPEAB8K",
+          "IsLockoutEnabled": true,
+          "AccessFailedCount": 0,
+          "RoleNames": [
+            "Student"
+          ]
+        },
+        {
+          "UserId": "ymg2kb9c4dkjl27jvztrlw0bv3",
+          "UserName": "moderator",
+          "Email": "moderator@flatfinder.local",
+          "EmailConfirmed": true,
+          "IsEnabled": true,
+          "NormalizedUserName": "MODERATOR",
+          "NormalizedEmail": "MODERATOR@FLATFINDER.LOCAL",
+          "PasswordHash": "AQAAAAIAAYagAAAAEKLWXbZ6VZb4518ZY6p44S9wbDqJ8Wjkae7zlIZXZpeAJPZYbU3xzUGW3gjTy6KFkQ==",
+          "SecurityStamp": "DF8XACL1EAJ1SFYJ9NIW6W2ELE",
+          "IsLockoutEnabled": true,
+          "AccessFailedCount": 0,
+          "RoleNames": [
+            "Moderator"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "layers",
+      "Layers": [
+        {
+          "Name": "Always",
+          "LayerRule": {
+            "ConditionId": "occbhnl7a5uoqiyedk5q7yvmn1",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.BooleanCondition, OrchardCore.Rules",
+                "Name": "BooleanCondition",
+                "ConditionId": "lavhg30epr7he91zle39nhwks1",
+                "Value": true
+              }
+            ]
+          },
+          "Description": "Widgets shown on every page."
+        },
+        {
+          "Name": "Homepage",
+          "LayerRule": {
+            "ConditionId": "fgb92kaopy9n5o2murhsq9mwhx",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.HomepageCondition, OrchardCore.Rules",
+                "Name": "HomepageCondition",
+                "ConditionId": "m0n6ziaydb2xvt12s8y6qjemmk",
+                "Value": true
+              }
+            ]
+          },
+          "Description": "Widgets shown on the homepage only."
+        },
+        {
+          "Name": "Authenticated",
+          "LayerRule": {
+            "ConditionId": "6i4v6sbr24fgoxb8t9r75nq07a",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.IsAuthenticatedCondition, OrchardCore.Rules",
+                "Name": "IsAuthenticatedCondition",
+                "ConditionId": "k05o9bb0h7pel3b5tx4wd7brnu"
+              }
+            ]
+          },
+          "Description": "Widgets shown to logged-in users."
+        },
+        {
+          "Name": "Anonymous",
+          "LayerRule": {
+            "ConditionId": "jokefw9czazygw5tu6ok3jpbkt",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.IsAnonymousCondition, OrchardCore.Rules",
+                "Name": "IsAnonymousCondition",
+                "ConditionId": "0sgsw892afw28pzj0oxfziiaci"
+              }
+            ]
+          },
+          "Description": "Widgets shown to visitors who are not logged in."
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "Data": [
+        {
+          "ContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+          "ContentItemVersionId": "ijtzrsw28ijgcpq9hq7iln0sca",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Districts",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Districts"
+          },
+          "AliasPart": {
+            "Alias": "districts"
+          },
+          "AutoroutePart": {
+            "Path": "districts",
+            "RouteContainedItems": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "District",
+            "Terms": [
+              {
+                "ContentItemId": "il9yv85wnyyulg81z6joive9bx",
+                "ContentType": "District",
+                "DisplayText": "III. Óbuda",
+                "TitlePart": {
+                  "Title": "III. Óbuda"
+                },
+                "AutoroutePart": {
+                  "Path": "obuda"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              },
+              {
+                "ContentItemId": "5rt0319uom92fc4t968jkp5gb3",
+                "ContentType": "District",
+                "DisplayText": "XI. Újbuda",
+                "TitlePart": {
+                  "Title": "XI. Újbuda"
+                },
+                "AutoroutePart": {
+                  "Path": "ujbuda"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              },
+              {
+                "ContentItemId": "uwvrs4xgmq5sjjavbqvh77ue3b",
+                "ContentType": "District",
+                "DisplayText": "VIII. Józsefváros",
+                "TitlePart": {
+                  "Title": "VIII. Józsefváros"
+                },
+                "AutoroutePart": {
+                  "Path": "jozsefvaros"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              },
+              {
+                "ContentItemId": "a49jlkv21aq5g5maro0c92ixcg",
+                "ContentType": "District",
+                "DisplayText": "VI. Terézváros",
+                "TitlePart": {
+                  "Title": "VI. Terézváros"
+                },
+                "AutoroutePart": {
+                  "Path": "terezvaros"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              },
+              {
+                "ContentItemId": "f33s7jg1177h4f0sbgpfxbqgj6",
+                "ContentType": "District",
+                "DisplayText": "IX. Ferencváros",
+                "TitlePart": {
+                  "Title": "IX. Ferencváros"
+                },
+                "AutoroutePart": {
+                  "Path": "ferencvaros"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              },
+              {
+                "ContentItemId": "xjeluz0q8vcc6wk3ym4v8xph9y",
+                "ContentType": "District",
+                "DisplayText": "XIII. Angyalföld",
+                "TitlePart": {
+                  "Title": "XIII. Angyalföld"
+                },
+                "AutoroutePart": {
+                  "Path": "angyalfold"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+          "ContentItemVersionId": "btzme0uu84zxdzbb6nizqvheyu",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Amenities",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Amenities"
+          },
+          "AliasPart": {
+            "Alias": "amenities"
+          },
+          "AutoroutePart": {
+            "Path": "amenities",
+            "RouteContainedItems": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Amenity",
+            "Terms": [
+              {
+                "ContentItemId": "7pnb0qufpt3iqiefxdxg3chrw2",
+                "ContentType": "Amenity",
+                "DisplayText": "Balcony",
+                "TitlePart": {
+                  "Title": "Balcony"
+                },
+                "AutoroutePart": {
+                  "Path": "balcony"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              },
+              {
+                "ContentItemId": "j0fg7lxpuyd3biuvtvl024dmt0",
+                "ContentType": "Amenity",
+                "DisplayText": "Washing machine",
+                "TitlePart": {
+                  "Title": "Washing machine"
+                },
+                "AutoroutePart": {
+                  "Path": "washing-machine"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              },
+              {
+                "ContentItemId": "dkgtp4iiz3wnn9k10ttqmvnvwk",
+                "ContentType": "Amenity",
+                "DisplayText": "Dishwasher",
+                "TitlePart": {
+                  "Title": "Dishwasher"
+                },
+                "AutoroutePart": {
+                  "Path": "dishwasher"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              },
+              {
+                "ContentItemId": "tnj3w906vdu1yy9n1xqcyq57yd",
+                "ContentType": "Amenity",
+                "DisplayText": "Air conditioning",
+                "TitlePart": {
+                  "Title": "Air conditioning"
+                },
+                "AutoroutePart": {
+                  "Path": "air-conditioning"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              },
+              {
+                "ContentItemId": "lzjoscnnjpgeowhapcpo8mwh59",
+                "ContentType": "Amenity",
+                "DisplayText": "Near metro / tram",
+                "TitlePart": {
+                  "Title": "Near metro / tram"
+                },
+                "AutoroutePart": {
+                  "Path": "near-transport"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              },
+              {
+                "ContentItemId": "2ldc95tmyf3th0t7vuqnove98l",
+                "ContentType": "Amenity",
+                "DisplayText": "Bills included",
+                "TitlePart": {
+                  "Title": "Bills included"
+                },
+                "AutoroutePart": {
+                  "Path": "bills-included"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "r44utfjvqml5vbp7s71yb5otm1",
+          "ContentItemVersionId": "wek581y6wc6snuo48hpopnywgg",
+          "ContentType": "Landlord",
+          "DisplayText": "Anna Kovács",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nvecboyu51knao8dxanrwg7nyj",
+          "Author": "anna",
+          "TitlePart": {
+            "Title": "Anna Kovács"
+          },
+          "AutoroutePart": {
+            "Path": "landlords/anna-kovacs"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>I rent out three furnished rooms in Óbuda and Józsefváros. I lived in a dormitory myself, so I know what students need: a quiet desk, fast Wi-Fi and a fair contract.</p>"
+          },
+          "Landlord": {
+            "Photo": {
+              "Paths": [
+                "landlord-anna.jpg"
+              ],
+              "MediaTexts": [
+                ""
+              ]
+            },
+            "Phone": {
+              "Text": "+36 30 123 4567"
+            },
+            "Email": {
+              "Text": "anna@flatfinder.local"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "4td05y3bvo1f708z0tcij6dtsl",
+          "ContentItemVersionId": "5o2yo6sc5t5o1brvd16hjbd6x1",
+          "ContentType": "Landlord",
+          "DisplayText": "Péter Nagy",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nog51nd3l9qjzywdesvyjzrvhm",
+          "Author": "peter",
+          "TitlePart": {
+            "Title": "Péter Nagy"
+          },
+          "AutoroutePart": {
+            "Path": "landlords/peter-nagy"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Small family business managing studios and apartments in Újbuda, Terézváros and Ferencváros. English-language contracts available.</p>"
+          },
+          "Landlord": {
+            "Photo": {
+              "Paths": [
+                "landlord-peter.jpg"
+              ],
+              "MediaTexts": [
+                ""
+              ]
+            },
+            "Phone": {
+              "Text": "+36 20 987 6543"
+            },
+            "Email": {
+              "Text": "peter@flatfinder.local"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "bpttedenod705mn0saj50wxw34",
+          "ContentItemVersionId": "ch2z869plqegejggzjd22v5ilb",
+          "ContentType": "Listing",
+          "DisplayText": "Bright room near Óbuda University",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nvecboyu51knao8dxanrwg7nyj",
+          "Author": "anna",
+          "PublishedUtc": "[js: new Date(Date.now() + 0 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + 0 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + 0 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Bright room near Óbuda University"
+          },
+          "AutoroutePart": {
+            "Path": "listings/bright-room-near-obuda-university"
+          },
+          "ListingPart": {
+            "MonthlyRent": 145000,
+            "Deposit": 290000,
+            "SizeSquareMeters": 16,
+            "RoomType": "Room",
+            "AvailableFrom": "[js: new Date(Date.now() + 10 * 86400000).toISOString()]",
+            "IsFurnished": true,
+            "PetsAllowed": false
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "obuda-room-1.jpg",
+                "obuda-room-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "il9yv85wnyyulg81z6joive9bx"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "j0fg7lxpuyd3biuvtvl024dmt0",
+                "lzjoscnnjpgeowhapcpo8mwh59"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>A bright, quiet room in a renovated three-bedroom flat, a 7-minute walk from Óbuda University (Bécsi út campus). You share the kitchen and bathroom with two other students.</p><p>The room has a large desk, a wardrobe and a 140 cm bed. Utilities are about 15,000 HUF per month.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "i0wkkm3m8fmuvnz96z5baayvf1",
+          "ContentItemVersionId": "45fd8sfimjs8ohs9xruq5nhlp7",
+          "ContentType": "Listing",
+          "DisplayText": "Cosy studio by the Danube in Újbuda",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nog51nd3l9qjzywdesvyjzrvhm",
+          "Author": "peter",
+          "PublishedUtc": "[js: new Date(Date.now() + -1 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + -1 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + -1 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Cosy studio by the Danube in Újbuda"
+          },
+          "AutoroutePart": {
+            "Path": "listings/cosy-studio-by-the-danube-in-ujbuda"
+          },
+          "ListingPart": {
+            "MonthlyRent": 210000,
+            "Deposit": 420000,
+            "SizeSquareMeters": 28,
+            "RoomType": "Studio",
+            "AvailableFrom": "[js: new Date(Date.now() + 0 * 86400000).toISOString()]",
+            "IsFurnished": true,
+            "PetsAllowed": true
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "ujbuda-studio-1.jpg",
+                "ujbuda-studio-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "5rt0319uom92fc4t968jkp5gb3"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "7pnb0qufpt3iqiefxdxg3chrw2",
+                "dkgtp4iiz3wnn9k10ttqmvnvwk",
+                "lzjoscnnjpgeowhapcpo8mwh59"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Fully furnished studio with a small balcony, five minutes from BME and the tram 4/6 line. Pets are welcome.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "5qprrr5xgz1tmvjrgwnowf74iz",
+          "ContentItemVersionId": "f3hpccp75nrhmhknpbaygqab4e",
+          "ContentType": "Listing",
+          "DisplayText": "Shared-flat room in Józsefváros",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nvecboyu51knao8dxanrwg7nyj",
+          "Author": "anna",
+          "PublishedUtc": "[js: new Date(Date.now() + -2 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + -2 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + -2 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Shared-flat room in Józsefváros"
+          },
+          "AutoroutePart": {
+            "Path": "listings/shared-flat-room-in-jozsefvaros"
+          },
+          "ListingPart": {
+            "MonthlyRent": 120000,
+            "Deposit": 240000,
+            "SizeSquareMeters": 14,
+            "RoomType": "Room",
+            "AvailableFrom": "[js: new Date(Date.now() + 21 * 86400000).toISOString()]",
+            "IsFurnished": true,
+            "PetsAllowed": false
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "jozsefvaros-room-1.jpg",
+                "jozsefvaros-room-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "uwvrs4xgmq5sjjavbqvh77ue3b"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "j0fg7lxpuyd3biuvtvl024dmt0",
+                "2ldc95tmyf3th0t7vuqnove98l"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Affordable room in a friendly international shared flat near Corvin-negyed. All bills included in the rent.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "phctc6e26qrnovnrh7rba7f37f",
+          "ContentItemVersionId": "0zw6442kq4cctqj6c9k6std9y2",
+          "ContentType": "Listing",
+          "DisplayText": "Two-room apartment off Andrássy út",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nog51nd3l9qjzywdesvyjzrvhm",
+          "Author": "peter",
+          "PublishedUtc": "[js: new Date(Date.now() + -3 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + -3 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + -3 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Two-room apartment off Andrássy út"
+          },
+          "AutoroutePart": {
+            "Path": "listings/two-room-apartment-off-andrassy-ut"
+          },
+          "ListingPart": {
+            "MonthlyRent": 330000,
+            "Deposit": 660000,
+            "SizeSquareMeters": 55,
+            "RoomType": "Apartment",
+            "AvailableFrom": "[js: new Date(Date.now() + 30 * 86400000).toISOString()]",
+            "IsFurnished": false,
+            "PetsAllowed": false
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "terezvaros-flat-1.jpg",
+                "terezvaros-flat-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "a49jlkv21aq5g5maro0c92ixcg"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "tnj3w906vdu1yy9n1xqcyq57yd",
+                "dkgtp4iiz3wnn9k10ttqmvnvwk",
+                "lzjoscnnjpgeowhapcpo8mwh59"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Unfurnished two-room apartment in a classic Budapest building, ideal for two students sharing. Metro M1 is around the corner.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "yzcjik1kevkkstbdfxs46k57cb",
+          "ContentItemVersionId": "xthpizgirdapeu2pqa5z1gkt1r",
+          "ContentType": "Listing",
+          "DisplayText": "Quiet room close to Corvinus",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nog51nd3l9qjzywdesvyjzrvhm",
+          "Author": "peter",
+          "PublishedUtc": "[js: new Date(Date.now() + -4 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + -4 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + -4 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Quiet room close to Corvinus"
+          },
+          "AutoroutePart": {
+            "Path": "listings/quiet-room-close-to-corvinus"
+          },
+          "ListingPart": {
+            "MonthlyRent": 135000,
+            "Deposit": 270000,
+            "SizeSquareMeters": 15,
+            "RoomType": "Room",
+            "AvailableFrom": "[js: new Date(Date.now() + 5 * 86400000).toISOString()]",
+            "IsFurnished": true,
+            "PetsAllowed": false
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "terezvaros-flat-2.jpg",
+                "jozsefvaros-room-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "f33s7jg1177h4f0sbgpfxbqgj6"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "j0fg7lxpuyd3biuvtvl024dmt0"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Room facing the inner courtyard, so it is very quiet. Ten minutes on foot to Corvinus University.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "4ez9b0dd5ox5aog9t5dr5ovo5g",
+          "ContentItemVersionId": "patgxa4meeouk2wsnhsxsqy7mu",
+          "ContentType": "Listing",
+          "DisplayText": "Student studio in Angyalföld",
+          "Latest": true,
+          "Published": true,
+          "Owner": "nvecboyu51knao8dxanrwg7nyj",
+          "Author": "anna",
+          "PublishedUtc": "[js: new Date(Date.now() + -5 * 86400000).toISOString()]",
+          "CreatedUtc": "[js: new Date(Date.now() + -5 * 86400000).toISOString()]",
+          "ModifiedUtc": "[js: new Date(Date.now() + -5 * 86400000).toISOString()]",
+          "TitlePart": {
+            "Title": "Student studio in Angyalföld"
+          },
+          "AutoroutePart": {
+            "Path": "listings/student-studio-in-angyalfold"
+          },
+          "ListingPart": {
+            "MonthlyRent": 175000,
+            "Deposit": 350000,
+            "SizeSquareMeters": 25,
+            "RoomType": "Studio",
+            "AvailableFrom": "[js: new Date(Date.now() + 45 * 86400000).toISOString()]",
+            "IsFurnished": true,
+            "PetsAllowed": true
+          },
+          "Listing": {
+            "Photos": {
+              "Paths": [
+                "ujbuda-studio-2.jpg",
+                "obuda-room-2.jpg"
+              ],
+              "MediaTexts": [
+                "",
+                ""
+              ]
+            },
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "District": {
+              "TaxonomyContentItemId": "vfic3trbprhe37kzcfl3408j0e",
+              "TermContentItemIds": [
+                "xjeluz0q8vcc6wk3ym4v8xph9y"
+              ]
+            },
+            "Amenities": {
+              "TaxonomyContentItemId": "2hantkcp66ls8u4e0s9pat6lpy",
+              "TermContentItemIds": [
+                "7pnb0qufpt3iqiefxdxg3chrw2",
+                "lzjoscnnjpgeowhapcpo8mwh59"
+              ]
+            }
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>New-build studio with a balcony near the M3 metro line. Small pets are allowed.</p>"
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "zg8yokr5uuq5u81zyga4s68xif",
+          "ContentItemVersionId": "48axvu52jwy98vhi1iny6zd3m9",
+          "ContentType": "Review",
+          "DisplayText": "lena_de (5/5)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "Rating": {
+              "Value": 5
+            },
+            "Comment": {
+              "Text": "Anna fixed the washing machine the same day I reported it. The contract was clear and in English."
+            },
+            "ReviewerName": {
+              "Text": "lena_de"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "70y0gatxdpd4jegudhwv4w3f25",
+          "ContentItemVersionId": "bf3adz8la7yi427i4r31jppp4u",
+          "ContentType": "Review",
+          "DisplayText": "marco.it (4/5)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "Rating": {
+              "Value": 4
+            },
+            "Comment": {
+              "Text": "Good room for the price, the flatmates were great. The deposit was returned on time."
+            },
+            "ReviewerName": {
+              "Text": "marco.it"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "ei8ct2qj8cg8ws0v7i82u777gv",
+          "ContentItemVersionId": "ip409hjbc516xvs0o6dubj6vvu",
+          "ContentType": "Review",
+          "DisplayText": "yusuf (5/5)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "r44utfjvqml5vbp7s71yb5otm1"
+              ]
+            },
+            "Rating": {
+              "Value": 5
+            },
+            "Comment": {
+              "Text": "Honest landlord, no hidden costs. I would rent from her again."
+            },
+            "ReviewerName": {
+              "Text": "yusuf"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "ni7nqtlvle424qf29tthy3z1xw",
+          "ContentItemVersionId": "vbciezb47x9kvhfrgp46ithan7",
+          "ContentType": "Review",
+          "DisplayText": "sara_k (4/5)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "Rating": {
+              "Value": 4
+            },
+            "Comment": {
+              "Text": "Nice studio and quick replies. Heating was a bit expensive in winter."
+            },
+            "ReviewerName": {
+              "Text": "sara_k"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "q66iajann6unuf9cum3lb29q9c",
+          "ContentItemVersionId": "o9bdv3epzx45ss070fxitbbqn5",
+          "ContentType": "Review",
+          "DisplayText": "tomasz (3/5)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "Rating": {
+              "Value": 3
+            },
+            "Comment": {
+              "Text": "The flat was fine but it took two weeks to get the internet connected."
+            },
+            "ReviewerName": {
+              "Text": "tomasz"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "tf42tmknk3ivwiutbsc3zsb9m4",
+          "ContentItemVersionId": "lj4b3dtix2bek4405g825kvjie",
+          "ContentType": "Review",
+          "DisplayText": "student (2/5)",
+          "Latest": true,
+          "Published": false,
+          "Owner": "r14j9jepy308brzf6mdwcg4q8z",
+          "Author": "student",
+          "Review": {
+            "Landlord": {
+              "ContentItemIds": [
+                "4td05y3bvo1f708z0tcij6dtsl"
+              ]
+            },
+            "Rating": {
+              "Value": 2
+            },
+            "Comment": {
+              "Text": "Waiting for moderation: this review was written by the demo student account."
+            },
+            "ReviewerName": {
+              "Text": "student"
+            }
+          },
+          "AuditTrailPart": {}
+        },
+        {
+          "ContentItemId": "sjf8s32ubhgwxenj9msu52teto",
+          "ContentItemVersionId": "zhx8go4m1oagyezvcjp034ek1m",
+          "ContentType": "ViewingRequest",
+          "DisplayText": "Viewing request from Student Demo",
+          "Latest": true,
+          "Published": true,
+          "Owner": "r14j9jepy308brzf6mdwcg4q8z",
+          "Author": "student",
+          "ViewingRequest": {
+            "Listing": {
+              "ContentItemIds": [
+                "bpttedenod705mn0saj50wxw34"
+              ]
+            },
+            "VisitorName": {
+              "Text": "Student Demo"
+            },
+            "VisitorEmail": {
+              "Text": "student@flatfinder.local"
+            },
+            "PreferredDate": {
+              "Value": "[js: new Date(Date.now() + 3 * 86400000).toISOString()]"
+            },
+            "Message": {
+              "Text": "Hi! Could I see the room on Thursday afternoon?"
+            }
+          }
+        },
+        {
+          "ContentItemId": "rsufiwqmi5pemzsbjfyw5r27za",
+          "ContentItemVersionId": "gwhd03qvtsyymrfcnm4vvz43fz",
+          "ContentType": "Page",
+          "DisplayText": "Home",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Home"
+          },
+          "AutoroutePart": {
+            "Path": "home",
+            "SetHomepage": false
+          },
+          "Page": {
+            "HideTitle": {
+              "Value": true
+            }
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "afqd8c4f9r1s2teiq0sdhvv3vc",
+                "ContentType": "Paragraph",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "Paragraph": {
+                  "Content": {
+                    "Html": "<div class=\"row g-4 my-4 text-center\">\n<div class=\"col-md-4\"><i class=\"fa-solid fa-magnifying-glass fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Search</h3><p>Filter verified listings by rent, district and room type.</p></div>\n<div class=\"col-md-4\"><i class=\"fa-solid fa-star fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Check the landlord</h3><p>Read honest reviews written by other students before you pay anything.</p></div>\n<div class=\"col-md-4\"><i class=\"fa-solid fa-key fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Book a viewing</h3><p>Send a viewing request straight from the listing page.</p></div>\n</div>"
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "ae6coru9xa6yk1vu7b7qyit9ra",
+                "ContentType": "LatestListingsWidget",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "LatestListingsWidgetPart": {
+                  "Count": 3
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "h0g2d3q41g30xza003bhzlwjdq",
+            "Culture": "en-US"
+          }
+        },
+        {
+          "ContentItemId": "tuw3hseea0dqc768sb3ashmid8",
+          "ContentItemVersionId": "to5h7s2s0938nle2iaocrcuvv4",
+          "ContentType": "Page",
+          "DisplayText": "Főoldal",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Főoldal"
+          },
+          "AutoroutePart": {
+            "Path": "hu",
+            "SetHomepage": false
+          },
+          "Page": {
+            "HideTitle": {
+              "Value": true
+            }
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "p8abjps031ntw1xaoshp67x8i3",
+                "ContentType": "Paragraph",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "Paragraph": {
+                  "Content": {
+                    "Html": "<div class=\"row g-4 my-4 text-center\">\n<div class=\"col-md-4\"><i class=\"fa-solid fa-magnifying-glass fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Keresés</h3><p>Szűrd az ellenőrzött hirdetéseket ár, kerület és típus szerint.</p></div>\n<div class=\"col-md-4\"><i class=\"fa-solid fa-star fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Nézd meg a főbérlőt</h3><p>Olvasd el más diákok őszinte értékeléseit, mielőtt bármit fizetnél.</p></div>\n<div class=\"col-md-4\"><i class=\"fa-solid fa-key fa-2x text-primary mb-2\"></i><h3 class=\"h5\">Kérj időpontot</h3><p>Lakásnézést közvetlenül a hirdetés oldaláról kérhetsz.</p></div>\n</div>"
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "h02cd91odi6h3a7ucv1c9q9cnv",
+                "ContentType": "LatestListingsWidget",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "LatestListingsWidgetPart": {
+                  "Count": 3
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "h0g2d3q41g30xza003bhzlwjdq",
+            "Culture": "hu-HU"
+          }
+        },
+        {
+          "ContentItemId": "axxxlfif0q7kgup1vu116okl7r",
+          "ContentItemVersionId": "g4g45k7f2rlzw4a42j7aczv11i",
+          "ContentType": "Page",
+          "DisplayText": "About",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "About"
+          },
+          "AutoroutePart": {
+            "Path": "about",
+            "SetHomepage": false
+          },
+          "Page": {
+            "HideTitle": {
+              "Value": false
+            }
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "hlmd70guyvdlcllfix0syky4ll",
+                "ContentType": "Paragraph",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "Paragraph": {
+                  "Content": {
+                    "Html": "<p>Finding a room in Budapest as an international student usually means scrolling through Facebook groups full of outdated posts and scams.</p>\n<p><strong>Student Flat Finder</strong> collects verified listings in one place, shows honest reviews of landlords written by students, and lets you request a viewing with one click.</p>\n<p>This site is a semester project for the Orchard Core course at Óbuda University (Neptun: GN2THR).</p>"
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "bodiw7if3kk8bat9rsqgq9srn1",
+            "Culture": "en-US"
+          }
+        },
+        {
+          "ContentItemId": "6j160btlrwhrnoj74brli1tzb1",
+          "ContentItemVersionId": "hdchedwhqk98csvv9mw1nxlkmh",
+          "ContentType": "Page",
+          "DisplayText": "Rólunk",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Rólunk"
+          },
+          "AutoroutePart": {
+            "Path": "hu/rolunk",
+            "SetHomepage": false
+          },
+          "Page": {
+            "HideTitle": {
+              "Value": false
+            }
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "uhm8y0vu6ffiinbpt5d1jueooq",
+                "ContentType": "Paragraph",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "Paragraph": {
+                  "Content": {
+                    "Html": "<p>Nemzetközi diákként Budapesten albérletet találni általában azt jelenti, hogy elavult és csaló posztokkal teli Facebook-csoportokat kell böngészni.</p>\n<p>A <strong>Student Flat Finder</strong> egy helyen gyűjti az ellenőrzött hirdetéseket, megmutatja a diákok őszinte véleményét a főbérlőkről, és egy kattintással kérhetsz lakásnézést.</p>\n<p>Az oldal az Óbudai Egyetem Orchard Core kurzusának féléves projektje (Neptun: GN2THR).</p>"
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "bodiw7if3kk8bat9rsqgq9srn1",
+            "Culture": "hu-HU"
+          }
+        },
+        {
+          "ContentItemId": "l43undbq76r6lc57w7fgta5s0o",
+          "ContentItemVersionId": "5xhk5oty81t5y5xwm8kdfzqti9",
+          "ContentType": "Page",
+          "DisplayText": "Contact",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Contact"
+          },
+          "AutoroutePart": {
+            "Path": "contact",
+            "SetHomepage": false
+          },
+          "Page": {
+            "HideTitle": {
+              "Value": false
+            }
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "7jlhv8nkacxk6gaabv3lblra4d",
+                "ContentType": "Paragraph",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "Paragraph": {
+                  "Content": {
+                    "Html": "<p>Found a suspicious listing, or have a question? Send us a message. It is stored as a <em>Contact Message</em> content item by a workflow.</p>"
+                  }
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "3kmaoppy8wl1qu42pv1oueml9r",
+                "ContentType": "Form",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "TitlePart": {
+                  "Title": "Contact form"
+                },
+                "FormElementPart": {
+                  "Id": "contact-form"
+                },
+                "FormPart": {
+                  "Action": "[js: getUrlPrefix('/workflows/invoke/' + encodeURI(createWorkflowToken('agsx5gg5uj8w9drkou60b1lcxj', 'mg4adwv6lrxw2wagxkiykg94hj')))]",
+                  "Method": "POST",
+                  "EnableAntiForgeryToken": true,
+                  "SaveFormLocation": true
+                },
+                "FlowPart": {
+                  "Widgets": [
+                    {
+                      "ContentItemId": "5q2k7gsihaol48hn4xp3k4t365",
+                      "ContentType": "ValidationSummary",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "[js: parameters('AdminUsername')]",
+                      "ValidationSummaryPart": {
+                        "ModelOnly": false
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "fec5wvfqromf2x072s44749mal",
+                      "ContentType": "Input",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "[js: parameters('AdminUsername')]",
+                      "FormInputElementPart": {
+                        "Name": "Name"
+                      },
+                      "FormElementPart": {
+                        "Id": "contact-name"
+                      },
+                      "FormElementLabelPart": {
+                        "Label": "Your name",
+                        "Option": 1
+                      },
+                      "InputPart": {
+                        "Type": "text",
+                        "Placeholder": "Jane Doe",
+                        "DefaultValue": ""
+                      },
+                      "FormElementValidationPart": {
+                        "Option": 1
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "xiaq20ijlqo24tavkez9a69jd7",
+                      "ContentType": "Input",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "[js: parameters('AdminUsername')]",
+                      "FormInputElementPart": {
+                        "Name": "Email"
+                      },
+                      "FormElementPart": {
+                        "Id": "contact-email"
+                      },
+                      "FormElementLabelPart": {
+                        "Label": "Email",
+                        "Option": 1
+                      },
+                      "InputPart": {
+                        "Type": "email",
+                        "Placeholder": "you@example.com",
+                        "DefaultValue": ""
+                      },
+                      "FormElementValidationPart": {
+                        "Option": 1
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "ddmfa3e1voam9hx01k19tbhmhm",
+                      "ContentType": "TextArea",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "[js: parameters('AdminUsername')]",
+                      "FormInputElementPart": {
+                        "Name": "Message"
+                      },
+                      "FormElementPart": {
+                        "Id": "contact-message"
+                      },
+                      "FormElementLabelPart": {
+                        "Label": "Message",
+                        "Option": 1
+                      },
+                      "TextAreaPart": {
+                        "Placeholder": "Report a suspicious listing or ask a question...",
+                        "Rows": 5,
+                        "DefaultValue": ""
+                      },
+                      "FormElementValidationPart": {
+                        "Option": 1
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "pzqmzwjp8i8e60ci72i228laul",
+                      "ContentType": "Button",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "[js: parameters('AdminUsername')]",
+                      "FormInputElementPart": {
+                        "Name": "submit"
+                      },
+                      "FormElementPart": {
+                        "Id": "contact-submit"
+                      },
+                      "ButtonPart": {
+                        "Text": "Send message",
+                        "Type": "submit"
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    }
+                  ]
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "5ukqyn0pghjb15di7wqk716w1x",
+            "Culture": "en-US"
+          }
+        },
+        {
+          "ContentItemId": "h60forsz3prlbdi3pffwd9akn7",
+          "ContentItemVersionId": "gnb9r00vko0zh1lup5lv5rlgzd",
+          "ContentType": "HousingGuide",
+          "DisplayText": "Housing guide",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Housing guide"
+          },
+          "AutoroutePart": {
+            "Path": "guide"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Contracts, deposits and bills explained for students renting in Budapest.</p>"
+          },
+          "HousingGuide": {
+            "Image": {
+              "Paths": [
+                "guide-hero.jpg"
+              ],
+              "MediaTexts": [
+                ""
+              ]
+            }
+          },
+          "ListPart": {},
+          "Faq": {
+            "ContentItems": [
+              {
+                "ContentItemId": "u5i3v6o7fulyq2z9bxi43lrrzy",
+                "ContentType": "FaqItem",
+                "DisplayText": "How much is a typical deposit?",
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "TitlePart": {
+                  "Title": "How much is a typical deposit?"
+                },
+                "HtmlBodyPart": {
+                  "Html": "<p>Usually two months of rent. Never pay it before signing the contract.</p>"
+                }
+              },
+              {
+                "ContentItemId": "gvlujf17vcx7xein0h6vx52z29",
+                "ContentType": "FaqItem",
+                "DisplayText": "Are utilities included?",
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "TitlePart": {
+                  "Title": "Are utilities included?"
+                },
+                "HtmlBodyPart": {
+                  "Html": "<p>Often not. Ask for last winter's bills; heating can double the costs.</p>"
+                }
+              },
+              {
+                "ContentItemId": "wyv1g2dzi4l1f9yivvdxel7g6z",
+                "ContentType": "FaqItem",
+                "DisplayText": "Can I register my address?",
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "[js: parameters('AdminUsername')]",
+                "TitlePart": {
+                  "Title": "Can I register my address?"
+                },
+                "HtmlBodyPart": {
+                  "Html": "<p>Yes, you need the landlord's signature on the address registration form (lakcímbejelentő).</p>"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "802zz5qqc5lj3uzb00xgpj1o32",
+          "ContentItemVersionId": "pi92w36mjc3a92gvvbun0bmueu",
+          "ContentType": "GuideArticle",
+          "DisplayText": "Reading a Hungarian rental contract",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Reading a Hungarian rental contract"
+          },
+          "AutoroutePart": {
+            "Path": "guide/reading-a-rental-contract"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>[image]guide-hero.jpg[/image]</p><p>A <em>bérleti szerződés</em> should state the rent, the deposit (<em>kaució</em>), the notice period and who pays which bills. Ask for an English translation if you are not sure.</p>"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "h60forsz3prlbdi3pffwd9akn7",
+            "Order": 0
+          }
+        },
+        {
+          "ContentItemId": "mmnpdslqhm1qd103lknp5qtsho",
+          "ContentItemVersionId": "2sxhxwuvbiu48kf8ogv0elzilf",
+          "ContentType": "GuideArticle",
+          "DisplayText": "Deposits: how to get your money back",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Deposits: how to get your money back"
+          },
+          "AutoroutePart": {
+            "Path": "guide/deposits"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Take dated photos of every room when you move in and send them to the landlord by email. This is your best proof when you move out.</p>"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "h60forsz3prlbdi3pffwd9akn7",
+            "Order": 1
+          }
+        },
+        {
+          "ContentItemId": "zfeffvncr46j69ryjake0zlwke",
+          "ContentItemVersionId": "newjlfbcou8a986ln4cum9av22",
+          "ContentType": "GuideArticle",
+          "DisplayText": "Utilities and the 'rezsi'",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Utilities and the 'rezsi'"
+          },
+          "AutoroutePart": {
+            "Path": "guide/utilities"
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Gas, electricity, water and the common cost (<em>közös költség</em>) together are called <em>rezsi</em>. Check whether the listing says \"bills included\".</p>"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "h60forsz3prlbdi3pffwd9akn7",
+            "Order": 2
+          }
+        },
+        {
+          "ContentItemId": "rbhm4ip4kaih6k9fjn4xrt223l",
+          "ContentItemVersionId": "04ocdgcxqdhcd7psffh9bncvkc",
+          "ContentType": "Menu",
+          "DisplayText": "Main Menu",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "TitlePart": {
+            "Title": "Main Menu"
+          },
+          "AliasPart": {
+            "Alias": "main-menu"
+          },
+          "MenuPart": {},
+          "MenuItemsListPart": {
+            "MenuItems": [
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "8sd35x3x8bkhalexnpimm3qpux",
+                "DisplayText": "Find a flat",
+                "LinkMenuItemPart": {
+                  "Name": "Find a flat",
+                  "Url": "~/listings"
+                }
+              },
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "f4bxoh8u35fr5vlm2ajn10dp0u",
+                "DisplayText": "Districts",
+                "LinkMenuItemPart": {
+                  "Name": "Districts",
+                  "Url": "~/districts"
+                }
+              },
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "s9a70ebxzshpvg5303df560la2",
+                "DisplayText": "Housing guide",
+                "LinkMenuItemPart": {
+                  "Name": "Housing guide",
+                  "Url": "~/guide"
+                }
+              },
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "xudkmxxmtle1bmugg644r12mb0",
+                "DisplayText": "Search",
+                "LinkMenuItemPart": {
+                  "Name": "Search",
+                  "Url": "~/search"
+                }
+              },
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "yu5dg012yyd5idun7eme55xtys",
+                "DisplayText": "About",
+                "LinkMenuItemPart": {
+                  "Name": "About",
+                  "Url": "~/about"
+                }
+              },
+              {
+                "ContentType": "LinkMenuItem",
+                "ContentItemId": "h7tfczud5nyrw14mv4x9s8yt6z",
+                "DisplayText": "Contact",
+                "LinkMenuItemPart": {
+                  "Name": "Contact",
+                  "Url": "~/contact"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "30ithzeanmz6dcfg3bnv9yaz3o",
+          "ContentItemVersionId": "mu68tifbi41kf932dxh77yvdc1",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Homepage hero",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "LayerMetadata": {
+            "Layer": "Homepage",
+            "Zone": "Header",
+            "RenderTitle": false,
+            "Position": 1
+          },
+          "LiquidPart": {
+            "Liquid": "<section class=\"ff-hero\" style=\"background-image: url('{{ \"home-hero.jpg\" | asset_url | resize_url: width: 1800, height: 700, mode: \"crop\" }}')\">\n    <div class=\"container\">\n        <h1>{{ \"Find your room in Budapest without the scams\" | t }}</h1>\n        <p class=\"lead my-3\">{{ \"Verified listings, honest landlord reviews from students and viewing requests in one click.\" | t }}</p>\n        <a class=\"btn btn-lg btn-primary\" href=\"{{ '~/listings' | href }}\">{{ \"Browse flats\" | t }}</a>\n        <a class=\"btn btn-lg btn-outline-light ms-2\" href=\"{{ '~/districts' | href }}\">{{ \"Explore districts\" | t }}</a>\n    </div>\n</section>\n"
+          }
+        },
+        {
+          "ContentItemId": "88dr1emb9oxg500k2d9evsue1y",
+          "ContentItemVersionId": "8zi464z3s3dyqqyxj1ztfp09t3",
+          "ContentType": "RawHtml",
+          "DisplayText": "Footer",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "LayerMetadata": {
+            "Layer": "Always",
+            "Zone": "Footer",
+            "RenderTitle": false,
+            "Position": 1
+          },
+          "RawHtml": {
+            "Content": {
+              "Html": "<div class=\"row g-4\">\n    <div class=\"col-md-6\">\n        <h2 class=\"h5 text-white\">Student Flat Finder</h2>\n        <p class=\"mb-0\">A moderated housing board for students in Budapest. Never pay a deposit before you have seen the flat and signed a contract.</p>\n    </div>\n    <div class=\"col-md-3\">\n        <h2 class=\"h6 text-white\">Explore</h2>\n        <ul class=\"list-unstyled mb-0\">\n            <li><a href=\"/listings\">Find a flat</a></li>\n            <li><a href=\"/districts\">Districts</a></li>\n            <li><a href=\"/guide\">Housing guide</a></li>\n        </ul>\n    </div>\n    <div class=\"col-md-3\">\n        <h2 class=\"h6 text-white\">Help</h2>\n        <ul class=\"list-unstyled mb-0\">\n            <li><a href=\"/about\">About</a></li>\n            <li><a href=\"/contact\">Report a listing</a></li>\n        </ul>\n    </div>\n</div>\n"
+            }
+          }
+        },
+        {
+          "ContentItemId": "9wil712oo0bw7q72oa4smttum6",
+          "ContentItemVersionId": "k20ee2fws0oc4abpfg1uwqv7rj",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Welcome back (logged-in users)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "LayerMetadata": {
+            "Layer": "Authenticated",
+            "Zone": "CallToAction",
+            "RenderTitle": false,
+            "Position": 1
+          },
+          "LiquidPart": {
+            "Liquid": "<div class=\"card card-body my-5 border-0\" style=\"background: var(--ff-sand)\">\n    <div class=\"d-md-flex align-items-center justify-content-between gap-3\">\n        <div>\n            <h2 class=\"h5 mb-1\">{{ \"Welcome back, {0}!\" | t: User.Identity.Name }}</h2>\n            <p class=\"mb-0 text-muted\">{{ \"Found a good landlord? Leave a review on their profile to help other students.\" | t }}</p>\n        </div>\n        <a class=\"btn btn-primary mt-3 mt-md-0\" href=\"{{ '~/listings' | href }}\">{{ \"Continue searching\" | t }}</a>\n    </div>\n</div>\n"
+          }
+        },
+        {
+          "ContentItemId": "e85fmjacej2ara7l7d7wbaoglu",
+          "ContentItemVersionId": "ynud9m4rqll2w4b9rvjz838vdx",
+          "ContentType": "RawHtml",
+          "DisplayText": "Sign up (visitors)",
+          "Latest": true,
+          "Published": true,
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "LayerMetadata": {
+            "Layer": "Anonymous",
+            "Zone": "CallToAction",
+            "RenderTitle": false,
+            "Position": 1
+          },
+          "RawHtml": {
+            "Content": {
+              "Html": "<div class=\"card card-body my-5 border-0\" style=\"background: var(--ff-sand)\">\n    <div class=\"d-md-flex align-items-center justify-content-between gap-3\">\n        <div>\n            <h2 class=\"h5 mb-1\">New to Budapest?</h2>\n            <p class=\"mb-0 text-muted\">Create a free student account to request viewings and review landlords.</p>\n        </div>\n        <a class=\"btn btn-primary mt-3 mt-md-0\" href=\"/Register\">Sign up for free</a>\n    </div>\n</div>\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "queries",
+      "Queries": [
+        {
+          "Source": "Sql",
+          "Name": "ListingsByLandlord",
+          "ReturnContentItems": true,
+          "Template": "SELECT DocumentId FROM ContentPickerFieldIndex WHERE ContentType = 'Listing' AND ContentPart = 'Listing' AND ContentField = 'Landlord' AND SelectedContentItemId = @landlordId AND Published = 1 AND Latest = 1"
+        },
+        {
+          "Source": "Sql",
+          "Name": "ReviewsByLandlord",
+          "ReturnContentItems": true,
+          "Template": "SELECT DocumentId FROM ContentPickerFieldIndex WHERE ContentType = 'Review' AND ContentPart = 'Review' AND ContentField = 'Landlord' AND SelectedContentItemId = @landlordId AND Published = 1 AND Latest = 1 ORDER BY DocumentId DESC"
+        },
+        {
+          "Source": "Sql",
+          "Name": "BudgetListings",
+          "ReturnContentItems": true,
+          "Template": "SELECT DocumentId FROM ListingPartIndex WHERE MonthlyRent <= @maxRent:150000 ORDER BY MonthlyRent LIMIT @limit:3"
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "Templates": {
+        "Content__GuideArticle": {
+          "Description": "Guide article page (admin template, Part 12/16)",
+          "Content": "[file:text('Snippets/Content__GuideArticle.liquid')]"
+        }
+      }
+    },
+    {
+      "name": "WorkflowType",
+      "data": [
+        {
+          "WorkflowTypeId": "agsx5gg5uj8w9drkou60b1lcxj",
+          "Name": "Contact form",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "mg4adwv6lrxw2wagxkiykg94hj",
+              "Name": "HttpRequestEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Contact form posted"
+                },
+                "HttpMethod": "POST",
+                "ValidateAntiforgeryToken": true
+              }
+            },
+            {
+              "ActivityId": "kh5x6nms92hxvl4gpd0tlghwts",
+              "Name": "CreateContentTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Save the message"
+                },
+                "ContentType": "ContactMessage",
+                "Publish": true,
+                "ContentProperties": {
+                  "Expression": "{\n  \"DisplayText\": \"Message from {{ Request.Form.Name }}\",\n  \"TitlePart\": { \"Title\": \"Message from {{ Request.Form.Name }}\" },\n  \"ContactMessage\": {\n    \"SenderName\": { \"Text\": \"{{ Request.Form.Name }}\" },\n    \"SenderEmail\": { \"Text\": \"{{ Request.Form.Email }}\" },\n    \"Message\": { \"Text\": \"{{ Request.Form.Message }}\" }\n  }\n}"
+                }
+              }
+            },
+            {
+              "ActivityId": "dztvcqbmvv95me4wsvmm8crqrp",
+              "Name": "NotifyTask",
+              "X": 600,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Thank the visitor"
+                },
+                "NotificationType": 0,
+                "Message": {
+                  "Expression": "Thank you, {{ Request.Form.Name }}! We received your message."
+                }
+              }
+            },
+            {
+              "ActivityId": "89zo47paiqg6c48vengjblp8n3",
+              "Name": "NotifyTask",
+              "X": 600,
+              "Y": 150,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Show error"
+                },
+                "NotificationType": 3,
+                "Message": {
+                  "Expression": "Sorry, your message could not be saved. Please fill in every field."
+                }
+              }
+            },
+            {
+              "ActivityId": "8gmyxtpren9iudh12uoypc93gn",
+              "Name": "HttpRedirectTask",
+              "X": 900,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Back to the contact page"
+                },
+                "Location": {
+                  "Expression": "{{ '~/contact' | href }}"
+                },
+                "Permanent": false
+              }
+            },
+            {
+              "ActivityId": "ccluv03oltznflqelyoxkzwni7",
+              "Name": "HttpRedirectTask",
+              "X": 900,
+              "Y": 150,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Back to the contact page"
+                },
+                "Location": {
+                  "Expression": "{{ '~/contact' | href }}"
+                },
+                "Permanent": false
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "mg4adwv6lrxw2wagxkiykg94hj",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "kh5x6nms92hxvl4gpd0tlghwts"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "kh5x6nms92hxvl4gpd0tlghwts",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "dztvcqbmvv95me4wsvmm8crqrp"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "kh5x6nms92hxvl4gpd0tlghwts",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "89zo47paiqg6c48vengjblp8n3"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "dztvcqbmvv95me4wsvmm8crqrp",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "8gmyxtpren9iudh12uoypc93gn"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "89zo47paiqg6c48vengjblp8n3",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "ccluv03oltznflqelyoxkzwni7"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "nb68as6lalf77mqy35il14d6fz",
+          "Name": "New users become Students",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "bkufuen6533xeyi0abh1wsl2r1",
+              "Name": "UserCreatedEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "A user registered"
+                }
+              }
+            },
+            {
+              "ActivityId": "cu8su3b4ztvyhicglva5it5eu6",
+              "Name": "AssignUserRoleTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Give the Student role"
+                },
+                "UserName": {
+                  "Expression": "{{ Workflow.Input.User.UserName }}"
+                },
+                "RoleName": {
+                  "Expression": "Student"
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "bkufuen6533xeyi0abh1wsl2r1",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "cu8su3b4ztvyhicglva5it5eu6"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "rxfqf7lujuyvjmk6a80iu7rbk4",
+          "Name": "Viewing request received",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "3pqnjk3wgjo4fqsemis3lq00mv",
+              "Name": "ContentCreatedEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Viewing request created"
+                },
+                "ContentTypeFilter": [
+                  "ViewingRequest"
+                ]
+              }
+            },
+            {
+              "ActivityId": "iqcs4rvyok19p0tj092bnil02i",
+              "Name": "NotifyTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Confirm to the student"
+                },
+                "NotificationType": 0,
+                "Message": {
+                  "Expression": "Your viewing request was sent. The landlord will contact you at {{ Workflow.Input.ContentItem.Content.ViewingRequest.VisitorEmail.Text }}."
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "3pqnjk3wgjo4fqsemis3lq00mv",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "iqcs4rvyok19p0tj092bnil02i"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "kjefxujtjdtdt9loe4hicgccrr",
+          "Name": "Review submitted",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "a3mhhfa61d0p5q5kiqhvjuv34u",
+              "Name": "ContentCreatedEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Review created"
+                },
+                "ContentTypeFilter": [
+                  "Review"
+                ]
+              }
+            },
+            {
+              "ActivityId": "q7y0ir46aj8wimcf14bbgagzwg",
+              "Name": "NotifyTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Confirm to the student"
+                },
+                "NotificationType": 0,
+                "Message": {
+                  "Expression": "Thank you for your review! It will appear on the landlord's page after a moderator approves it."
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "a3mhhfa61d0p5q5kiqhvjuv34u",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "q7y0ir46aj8wimcf14bbgagzwg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdminMenu",
+      "data": [
+        {
+          "Id": "k432q6mk954r964m7rvyqex94w",
+          "Name": "Flat Finder",
+          "Enabled": true,
+          "MenuItems": [
+            {
+              "$type": "OrchardCore.AdminMenu.AdminNodes.PlaceholderAdminNode, OrchardCore.AdminMenu",
+              "LinkText": "Flat Finder",
+              "IconClass": "fa-solid fa-house-chimney",
+              "PermissionNames": [],
+              "UniqueId": "6yjwj21aalfw200xdv0zwrd0ed",
+              "Enabled": true,
+              "Text": null,
+              "Id": null,
+              "Href": null,
+              "Url": null,
+              "Position": null,
+              "LinkToFirstChild": true,
+              "LocalNav": false,
+              "Culture": null,
+              "Classes": [],
+              "MenuName": "Flat Finder",
+              "Items": [
+                {
+                  "$type": "OrchardCore.AdminMenu.AdminNodes.LinkAdminNode, OrchardCore.AdminMenu",
+                  "LinkText": "Listings",
+                  "LinkUrl": "[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin') + '/Contents/ContentTypes/Listing/ContentItems']",
+                  "IconClass": "fa-solid fa-house",
+                  "PermissionNames": [],
+                  "UniqueId": "e73zzlh660wjcgnk1q212s0rnz",
+                  "Enabled": true,
+                  "Text": null,
+                  "Id": null,
+                  "Href": null,
+                  "Url": null,
+                  "Position": null,
+                  "LinkToFirstChild": true,
+                  "LocalNav": false,
+                  "Culture": null,
+                  "Items": [],
+                  "Classes": [],
+                  "MenuName": "Flat Finder"
+                },
+                {
+                  "$type": "OrchardCore.AdminMenu.AdminNodes.LinkAdminNode, OrchardCore.AdminMenu",
+                  "LinkText": "Landlords",
+                  "LinkUrl": "[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin') + '/Contents/ContentTypes/Landlord/ContentItems']",
+                  "IconClass": "fa-solid fa-user-tie",
+                  "PermissionNames": [],
+                  "UniqueId": "qorspf69hceegw00fgvddy0e5c",
+                  "Enabled": true,
+                  "Text": null,
+                  "Id": null,
+                  "Href": null,
+                  "Url": null,
+                  "Position": null,
+                  "LinkToFirstChild": true,
+                  "LocalNav": false,
+                  "Culture": null,
+                  "Items": [],
+                  "Classes": [],
+                  "MenuName": "Flat Finder"
+                },
+                {
+                  "$type": "OrchardCore.AdminMenu.AdminNodes.LinkAdminNode, OrchardCore.AdminMenu",
+                  "LinkText": "Reviews",
+                  "LinkUrl": "[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin') + '/Contents/ContentTypes/Review/ContentItems']",
+                  "IconClass": "fa-solid fa-star",
+                  "PermissionNames": [],
+                  "UniqueId": "qciveacierutv6w47lvloxxjal",
+                  "Enabled": true,
+                  "Text": null,
+                  "Id": null,
+                  "Href": null,
+                  "Url": null,
+                  "Position": null,
+                  "LinkToFirstChild": true,
+                  "LocalNav": false,
+                  "Culture": null,
+                  "Items": [],
+                  "Classes": [],
+                  "MenuName": "Flat Finder"
+                },
+                {
+                  "$type": "OrchardCore.AdminMenu.AdminNodes.LinkAdminNode, OrchardCore.AdminMenu",
+                  "LinkText": "Viewing requests",
+                  "LinkUrl": "[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin') + '/Contents/ContentTypes/ViewingRequest/ContentItems']",
+                  "IconClass": "fa-solid fa-calendar-check",
+                  "PermissionNames": [],
+                  "UniqueId": "e8z5af4thlcsa448uz3a0bhrno",
+                  "Enabled": true,
+                  "Text": null,
+                  "Id": null,
+                  "Href": null,
+                  "Url": null,
+                  "Position": null,
+                  "LinkToFirstChild": true,
+                  "LocalNav": false,
+                  "Culture": null,
+                  "Items": [],
+                  "Classes": [],
+                  "MenuName": "Flat Finder"
+                },
+                {
+                  "$type": "OrchardCore.AdminMenu.AdminNodes.LinkAdminNode, OrchardCore.AdminMenu",
+                  "LinkText": "Contact messages",
+                  "LinkUrl": "[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin') + '/Contents/ContentTypes/ContactMessage/ContentItems']",
+                  "IconClass": "fa-solid fa-envelope",
+                  "PermissionNames": [],
+                  "UniqueId": "yxe71wee5n9l66i6a01y9qtm35",
+                  "Enabled": true,
+                  "Text": null,
+                  "Id": null,
+                  "Href": null,
+                  "Url": null,
+                  "Position": null,
+                  "LinkToFirstChild": true,
+                  "LocalNav": false,
+                  "Culture": null,
+                  "Items": [],
+                  "Classes": [],
+                  "MenuName": "Flat Finder"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CreateOrUpdateIndexProfile",
+      "indexes": [
+        {
+          "IndexName": "Search",
+          "ProviderName": "Lucene",
+          "Type": "Content",
+          "Name": "Search",
+          "Properties": {
+            "LuceneIndexMetadata": {
+              "StoreSourceData": false,
+              "AnalyzerName": "standardanalyzer"
+            },
+            "ContentIndexMetadata": {
+              "IndexLatest": false,
+              "IndexedContentTypes": [
+                "Listing",
+                "Landlord",
+                "HousingGuide",
+                "GuideArticle",
+                "Page"
+              ],
+              "Culture": "any"
+            },
+            "LuceneIndexDefaultQueryMetadata": {
+              "DefaultVersion": "LUCENE_30",
+              "QueryAnalyzerName": "standardanalyzer",
+              "AllowLuceneQueries": false,
+              "DefaultSearchFields": [
+                "Content.ContentItem.FullText"
+              ]
+            }
+          },
+          "IndexLatest": false,
+          "Culture": "any",
+          "IndexedContentTypes": [
+            "Listing",
+            "Landlord",
+            "HousingGuide",
+            "GuideArticle",
+            "Page"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "SearchSettings": {
+        "DefaultIndexProfileName": "Search",
+        "Placeholder": "Search flats, landlords and guides"
+      }
+    },
+    {
+      "name": "RebuildIndex",
+      "includeAll": false,
+      "indexNames": [
+        "Search"
+      ]
+    },
+    {
+      "name": "queries",
+      "Queries": [
+        {
+          "Source": "Lucene",
+          "Name": "NewestListings",
+          "Index": "Search",
+          "ReturnContentItems": true,
+          "Template": "{\n  \"query\": {\n    \"bool\": {\n      \"must\": [\n        {\n          \"term\": {\n            \"Content.ContentItem.ContentType\": \"Listing\"\n          }\n        },\n        {\n          \"term\": {\n            \"Content.ContentItem.Published\": \"true\"\n          }\n        }\n      ]\n    }\n  },\n  \"sort\": [\n    {\n      \"Content.ContentItem.CreatedUtc\": {\n        \"order\": \"desc\"\n      }\n    }\n  ],\n  \"size\": 4\n}"
+        }
+      ]
+    },
+    {
+      "name": "deployment",
+      "Plans": [
+        {
+          "Name": "Flat Finder export",
+          "Steps": [
+            {
+              "Type": "ContentDefinitionDeploymentStep",
+              "Step": {
+                "IncludeAll": false,
+                "ContentTypes": [
+                  "Listing",
+                  "Landlord",
+                  "Review",
+                  "ViewingRequest"
+                ],
+                "ContentParts": [
+                  "Listing",
+                  "Landlord",
+                  "Review",
+                  "ViewingRequest"
+                ]
+              }
+            },
+            {
+              "Type": "ContentDeploymentStep",
+              "Step": {
+                "ContentTypes": [
+                  "Taxonomy",
+                  "Landlord",
+                  "Listing",
+                  "Review"
+                ],
+                "ExportAsSetupRecipe": false
+              }
+            },
+            {
+              "Type": "AllQueriesDeploymentStep",
+              "Step": {}
+            },
+            {
+              "Type": "AllLayersDeploymentStep",
+              "Step": {}
+            },
+            {
+              "Type": "AllWorkflowTypeDeploymentStep",
+              "Step": {}
+            },
+            {
+              "Type": "AllRolesDeploymentStep",
+              "Step": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+# Flat Finder Module
+# Hungarian translations (Part 21: localizing templates with .po files).
+msgid ""
+msgstr ""
+"Language: hu-HU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "(unknown landlord)"
+msgstr "(ismeretlen főbérlő)"
+
+msgid "/ month"
+msgstr "/ hó"
+
+msgid "About:"
+msgstr "Főbérlő:"
+
+msgid "Any district"
+msgstr "Bármelyik kerület"
+
+msgid "Any"
+msgstr "Bármelyik"
+
+msgid "Approve"
+msgstr "Jóváhagyás"
+
+msgid "Available from"
+msgstr "Beköltözhető"
+
+msgid "Available now"
+msgstr "Azonnal"
+
+msgid "Choose between 1 and 12 listings."
+msgstr "1 és 12 közötti számot adj meg."
+
+msgid "Content"
+msgstr "Tartalom"
+
+msgid "Deposit (HUF)"
+msgstr "Kaució (Ft)"
+
+msgid "Deposit"
+msgstr "Kaució"
+
+msgid "District"
+msgstr "Kerület"
+
+msgid "Edit this listing"
+msgstr "Hirdetés szerkesztése"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Filter verified listings by price, type and district."
+msgstr "Szűrd az ellenőrzött hirdetéseket ár, típus és kerület szerint."
+
+msgid "Find a flat"
+msgstr "Lakáskeresés"
+
+msgid "Furnished"
+msgstr "Bútorozott"
+
+msgid "HUF / month"
+msgstr "Ft / hó"
+
+msgid "Log in as a student to write a review."
+msgstr "Értékelés írásához jelentkezz be diákként."
+
+msgid "Log in to contact the landlord and book a viewing."
+msgstr "Jelentkezz be, hogy felvehesd a kapcsolatot a főbérlővel és időpontot kérj."
+
+msgid "Log in"
+msgstr "Bejelentkezés"
+
+msgid "Max. rent (HUF / month)"
+msgstr "Max. bérleti díj (Ft / hó)"
+
+msgid "Message to the landlord"
+msgstr "Üzenet a főbérlőnek"
+
+msgid "Monthly rent (HUF)"
+msgstr "Havi bérleti díj (Ft)"
+
+msgid "Newest flats"
+msgstr "Legújabb lakások"
+
+msgid "No listings match these filters. Try a higher rent or another district."
+msgstr "Nincs a szűrésnek megfelelő hirdetés. Próbálj magasabb árat vagy másik kerületet."
+
+msgid "No pets"
+msgstr "Háziállat nem lehet"
+
+msgid "Nothing to moderate. All reviews have been handled."
+msgstr "Nincs jóváhagyásra váró értékelés."
+
+msgid "Number of listings to show"
+msgstr "Megjelenített hirdetések száma"
+
+msgid "On request"
+msgstr "Egyeztetés szerint"
+
+msgid "Only students can write reviews."
+msgstr "Értékelést csak diákok írhatnak."
+
+msgid "Pets allowed"
+msgstr "Háziállat hozható"
+
+msgid "Please choose a rating from 1 to 5 and write at least 10 characters."
+msgstr "Válassz 1 és 5 közötti értékelést, és írj legalább 10 karaktert."
+
+msgid "Please choose a valid room type."
+msgstr "Válassz érvényes típust."
+
+msgid "Please enter your name and a valid email address."
+msgstr "Add meg a neved és egy érvényes e-mail címet."
+
+msgid "Preferred date"
+msgstr "Kívánt időpont"
+
+msgid "Rate this landlord"
+msgstr "Értékeld a főbérlőt"
+
+msgid "Rating"
+msgstr "Értékelés"
+
+msgid "Reject"
+msgstr "Elutasítás"
+
+msgid "Request a viewing"
+msgstr "Lakásnézés kérése"
+
+msgid "Review moderation"
+msgstr "Értékelések moderálása"
+
+msgid "Reviews are published after a moderator checks them."
+msgstr "Az értékelések moderátori jóváhagyás után jelennek meg."
+
+msgid "Reviews written by students are saved as drafts. Approving publishes them on the landlord's page; rejecting deletes them."
+msgstr "A diákok értékelései piszkozatként mentődnek. Jóváhagyás után megjelennek a főbérlő oldalán, elutasításkor törlődnek."
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "See all {0} listings"
+msgstr "Mind a(z) {0} hirdetés"
+
+msgid "Send request"
+msgstr "Kérés elküldése"
+
+msgid "Size (m²)"
+msgstr "Méret (m²)"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Stay safe:"
+msgstr "Vigyázz magadra:"
+
+msgid "Submit review"
+msgstr "Értékelés beküldése"
+
+msgid "The deposit cannot be negative."
+msgstr "A kaució nem lehet negatív."
+
+msgid "The monthly rent must be greater than 0."
+msgstr "A havi bérleti díjnak 0-nál nagyobbnak kell lennie."
+
+msgid "The review \"{0}\" is now visible on the landlord's page."
+msgstr "A(z) \"{0}\" értékelés megjelent a főbérlő oldalán."
+
+msgid "The review \"{0}\" was rejected and deleted."
+msgstr "A(z) \"{0}\" értékelést elutasítottad és törölted."
+
+msgid "The size must be between 5 and 500 m²."
+msgstr "A méretnek 5 és 500 m² között kell lennie."
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "Unfurnished"
+msgstr "Bútorozatlan"
+
+msgid "Welcome back, {0}! There are {1} flats available right now."
+msgstr "Üdv újra, {0}! Jelenleg {1} lakás közül választhatsz."
+
+msgid "Your experience"
+msgstr "Tapasztalataid"
+
+msgid "Your name"
+msgstr "Neved"
+
+msgid "in {0} days"
+msgstr "{0} nap múlva"
+
+msgid "never pay a deposit before you have seen the flat and signed a contract."
+msgstr "soha ne fizess kauciót, amíg nem láttad a lakást és nem írtátok alá a szerződést."
+
+msgid "{0} listing(s) found"
+msgstr "{0} találat"
+
+msgid "{0} verified listings online"
+msgstr "{0} ellenőrzött hirdetés"
+
+msgid "Room"
+msgstr "Szoba"
+
+msgid "Studio"
+msgstr "Garzon"
+
+msgid "Apartment"
+msgstr "Lakás"

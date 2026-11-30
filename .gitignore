@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+# Orchard Core runtime data (database, media, settings). Recreated by the setup recipe.
+src/StudentFlatFinder.Web/App_Data/
+# Generated at build/runtime by Orchard Core (translation packages, image resize cache)
+src/StudentFlatFinder.Web/Localization/
+src/StudentFlatFinder.Web/wwwroot/

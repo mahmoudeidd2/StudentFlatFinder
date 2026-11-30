@@ -1,0 +1,8 @@
+<section class="ff-hero" style="background-image: url('{{ "home-hero.jpg" | asset_url | resize_url: width: 1800, height: 700, mode: "crop" }}')">
+    <div class="container">
+        <h1>{{ "Find your room in Budapest without the scams" | t }}</h1>
+        <p class="lead my-3">{{ "Verified listings, honest landlord reviews from students and viewing requests in one click." | t }}</p>
+        <a class="btn btn-lg btn-primary" href="{{ '~/listings' | href }}">{{ "Browse flats" | t }}</a>
+        <a class="btn btn-lg btn-outline-light ms-2" href="{{ '~/districts' | href }}">{{ "Explore districts" | t }}</a>
+    </div>
+</section>

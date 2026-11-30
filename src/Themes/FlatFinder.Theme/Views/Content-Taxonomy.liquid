@@ -1,0 +1,12 @@
+{% comment %} The "Districts" taxonomy page (/districts): one tile per term. {% endcomment %}
+<div class="ff-page-head">
+    <h1>{{ Model.ContentItem.DisplayText | t }}</h1>
+    <p class="lead">{{ "Budapest districts where students usually look for a flat." | t }}</p>
+</div>
+<div class="row g-3">
+    {% for term in Model.ContentItem.Content.TaxonomyPart.Terms %}
+        <div class="col-sm-6 col-lg-3">
+            <a class="ff-district" href="{{ '~/' | append: Model.ContentItem.Content.AutoroutePart.Path | append: '/' | append: term.Content.AutoroutePart.Path | href }}">{{ term.DisplayText }}</a>
+        </div>
+    {% endfor %}
+</div>

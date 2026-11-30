@@ -1,0 +1,83 @@
+{
+  "ListingPart": [
+    {
+      "contentType": [
+        "Listing"
+      ],
+      "displayType": "Detail",
+      "place": "Sidebar:1"
+    }
+  ],
+  "ListingPart_ViewingRequest": [
+    {
+      "contentType": [
+        "Listing"
+      ],
+      "displayType": "Detail",
+      "place": "Sidebar:10"
+    }
+  ],
+  "ContentPickerField": [
+    {
+      "differentiator": "Listing-Landlord",
+      "displayType": "Detail",
+      "place": "Sidebar:3"
+    },
+    {
+      "differentiator": "Listing-Landlord",
+      "displayType": "Summary",
+      "place": "-"
+    }
+  ],
+  "TaxonomyField": [
+    {
+      "differentiator": "Listing-District",
+      "displayType": "Detail",
+      "place": "Sidebar:2"
+    },
+    {
+      "differentiator": "Listing-District",
+      "displayType": "Summary",
+      "place": "-"
+    },
+    {
+      "differentiator": "Listing-Amenities",
+      "displayType": "Detail",
+      "place": "Content:10"
+    },
+    {
+      "differentiator": "Listing-Amenities",
+      "displayType": "Summary",
+      "place": "-"
+    }
+  ],
+  "MediaField": [
+    {
+      "differentiator": "Listing-Photos",
+      "place": "-"
+    },
+    {
+      "differentiator": "Landlord-Photo",
+      "place": "-"
+    }
+  ],
+  "TitlePart": [
+    {
+      "contentType": [
+        "Listing",
+        "Landlord"
+      ],
+      "displayType": "Detail",
+      "place": "-"
+    }
+  ],
+  "HtmlBodyPart": [
+    {
+      "contentType": [
+        "Listing"
+      ],
+      "displayType": "Summary",
+      "place": "-"
+    }
+  ]
+}

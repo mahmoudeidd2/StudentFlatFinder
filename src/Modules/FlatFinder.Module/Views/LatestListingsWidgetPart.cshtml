@@ -1,0 +1,16 @@
+@model LatestListingsWidgetViewModel
+@* Part 31: front-end display of the custom widget. The data comes from the cached IListingService. *@
+<section class="ff-latest">
+    <div class="d-flex align-items-baseline justify-content-between mb-3">
+        <h2 class="h4 mb-0">@T["Newest flats"]</h2>
+        <a href="~/listings">@T["See all {0} listings", Model.TotalListings] &rarr;</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var listing in Model.Listings)
+        {
+            <div class="col-md-6 col-lg-4">
+                @await Orchard.DisplayAsync(listing, "Summary")
+            </div>
+        }
+    </div>
+</section>

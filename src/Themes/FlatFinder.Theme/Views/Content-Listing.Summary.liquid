@@ -1,0 +1,24 @@
+{% comment %}
+    Part 22: overrides how a Listing looks in "Summary" display (cards on /listings, homepage, district pages).
+    Model.Meta contains the ListingPart summary shape built by the module's driver.
+{% endcomment %}
+{% assign photo = Model.ContentItem.Content.Listing.Photos.Paths | first %}
+{% assign districts = Model.ContentItem.Content.Listing.District | taxonomy_terms %}
+<article class="ff-card">
+    <a href="{{ Model.ContentItem | display_url }}">
+        {% if photo %}
+            <img class="ff-card__img" src="{{ photo | asset_url | resize_url: width: 600, height: 400, mode: "crop" }}" alt="{{ Model.ContentItem.DisplayText }}" loading="lazy">
+        {% else %}
+            <img class="ff-card__img" src="{{ "flatfinder/no-photo.svg" | asset_url }}" alt="" loading="lazy">
+        {% endif %}
+    </a>
+    <div class="ff-card__body">
+        {% for district in districts %}
+            <span class="ff-card__district">{{ district.DisplayText }}</span>
+        {% endfor %}
+        <h3 class="ff-card__title">
+            <a href="{{ Model.ContentItem | display_url }}">{{ Model.ContentItem.DisplayText }}</a>
+        </h3>
+        {{ Model.Meta | shape_render }}
+    </div>
+</article>

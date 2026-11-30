@@ -1,0 +1,5 @@
+{% assign photo = Model.ContentItem.Content.Landlord.Photo.Paths | first %}
+<a class="ff-mini" href="{{ Model.ContentItem | display_url }}">
+    {% if photo %}<img src="{{ photo | asset_url | resize_url: width: 120, height: 120, mode: "crop" }}" alt="">{% endif %}
+    <span>{{ Model.ContentItem.DisplayText }}<br><small>{{ "Landlord" | t }}</small></span>
+</a>

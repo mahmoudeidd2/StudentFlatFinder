@@ -1,0 +1,7 @@
+{% for item in Model.ContentItems %}
+    <article class="mb-4 pb-3 border-bottom">
+        <h3 class="h5 mb-1"><a href="{{ item | display_url }}">{{ item.DisplayText }}</a></h3>
+        <small class="text-muted">{{ item.PublishedUtc | local | date: "%Y-%m-%d" }}</small>
+    </article>
+{% endfor %}
+{{ Model.Pager | shape_render }}

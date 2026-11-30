@@ -1,0 +1,39 @@
+{% comment %}
+    Housing guide container (Part 16): ListPart = paged list of guide articles,
+    BagPart "Faq" = questions stored inside this content item.
+{% endcomment %}
+{% zone "Header" %}
+<section class="ff-hero" style="background-image: url('{{ Model.ContentItem.Content.HousingGuide.Image.Paths.first | asset_url | resize_url: width: 1600, height: 600, mode: "crop" }}')">
+    <div class="container">
+        <h1>{{ Model.ContentItem.DisplayText }}</h1>
+        <div class="lead">{{ Model.ContentItem.Content.HtmlBodyPart.Html | raw }}</div>
+    </div>
+</section>
+{% endzone %}
+
+{% shape_remove_item Model.Content "HtmlBodyPart" %}
+{% shape_remove_item Model.Content "TitlePart" %}
+{% shape_remove_item Model.Content "HousingGuide-Image" %}
+{% shape_remove_item Model.Content "Faq" %}
+
+<div class="row g-5 mt-1">
+    <div class="col-lg-8">
+        <h2 class="h4">{{ "Articles" | t }}</h2>
+        {{ Model.Content.ListPart | shape_render }}
+    </div>
+    <div class="col-lg-4">
+        <h2 class="h4">{{ "FAQ" | t }}</h2>
+        <div class="accordion" id="ffFaq">
+            {% for faq in Model.ContentItem.Content.Faq.ContentItems %}
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.index }}">{{ faq.Content.TitlePart.Title }}</button>
+                    </h3>
+                    <div id="faq{{ forloop.index }}" class="accordion-collapse collapse" data-bs-parent="#ffFaq">
+                        <div class="accordion-body">{{ faq.Content.HtmlBodyPart.Html | raw }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

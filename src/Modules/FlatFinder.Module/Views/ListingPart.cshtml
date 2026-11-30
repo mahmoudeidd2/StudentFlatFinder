@@ -1,0 +1,53 @@
+@model ListingPartViewModel
+@{
+    // Part 29: Detail display of the ListingPart (the "facts" box on a listing page).
+    var huf = CultureInfo.GetCultureInfo("hu-HU");
+}
+<div class="ff-facts card mb-4">
+    <div class="card-body">
+        <div class="ff-facts__price">
+            <span class="ff-facts__amount">@Model.MonthlyRent.ToString("N0", huf)</span>
+            <span class="ff-facts__unit">@T["HUF / month"]</span>
+        </div>
+        <dl class="ff-facts__list">
+            <dt>@T["Deposit"]</dt>
+            <dd>@Model.Deposit.ToString("N0", huf) HUF</dd>
+
+            <dt>@T["Type"]</dt>
+            <dd>@T[Model.RoomType ?? "Room"]</dd>
+
+            <dt>@T["Size"]</dt>
+            <dd>@Model.SizeSquareMeters m²</dd>
+
+            <dt>@T["Available from"]</dt>
+            <dd>
+                @if (Model.AvailableFrom.HasValue)
+                {
+                    <span>@Model.AvailableFrom.Value.ToString("yyyy. MM. dd.", CultureInfo.InvariantCulture)</span>
+                    if (Model.DaysUntilAvailable == 0)
+                    {
+                        <span class="badge text-bg-success ms-1">@T["Available now"]</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-light ms-1">@T["in {0} days", Model.DaysUntilAvailable]</span>
+                    }
+                }
+                else
+                {
+                    <span>@T["On request"]</span>
+                }
+            </dd>
+        </dl>
+        <div class="ff-facts__badges">
+            <span class="badge @(Model.IsFurnished ? "text-bg-primary" : "text-bg-secondary")">@(Model.IsFurnished ? T["Furnished"] : T["Unfurnished"])</span>
+            <span class="badge @(Model.PetsAllowed ? "text-bg-primary" : "text-bg-secondary")">@(Model.PetsAllowed ? T["Pets allowed"] : T["No pets"])</span>
+        </div>
+        @if (Model.CanEdit)
+        {
+            <a class="btn btn-sm btn-outline-secondary mt-3"
+               asp-area="OrchardCore.Contents" asp-controller="Admin" asp-action="Edit"
+               asp-route-contentItemId="@Model.ContentItem.ContentItemId">@T["Edit this listing"]</a>
+        }
+    </div>
+</div>

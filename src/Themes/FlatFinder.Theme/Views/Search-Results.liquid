@@ -1,0 +1,11 @@
+{% if Model.ContentItems != null and Model.ContentItems.size > 0 %}
+    <div class="row g-4">
+        {% for item in Model.ContentItems %}
+            <div class="col-md-6 col-lg-4">
+                {{ item | shape_build_display: "Summary" | shape_render }}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="alert alert-warning">{{ "There are no such results." | t }}</p>
+{% endif %}

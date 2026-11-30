@@ -1,0 +1,65 @@
+{% comment %}
+    Landlord profile page. Uses two SQL queries from the admin (Part 16):
+    - ListingsByLandlord: published listings that point to this landlord (ContentPickerFieldIndex)
+    - ReviewsByLandlord:  approved reviews about this landlord
+    and two ad-hoc shapes (Part 23): RatingStars and ListingCard, plus the module's ReviewForm shape.
+{% endcomment %}
+{% assign landlordId = Model.ContentItem.ContentItemId %}
+{% assign listings = Queries.ListingsByLandlord | query: landlordId: landlordId %}
+{% assign reviews = Queries.ReviewsByLandlord | query: landlordId: landlordId %}
+{% assign photo = Model.ContentItem.Content.Landlord.Photo.Paths | first %}
+
+{% assign total = 0 %}
+{% for review in reviews %}
+    {% assign total = total | plus: review.Content.Review.Rating.Value %}
+{% endfor %}
+{% if reviews.size > 0 %}
+    {% assign average = total | times: 1.0 | divided_by: reviews.size | round: 1 %}
+{% endif %}
+
+<div class="ff-page-head d-flex gap-4 align-items-center flex-wrap">
+    {% if photo %}
+        <img class="ff-landlord-photo" src="{{ photo | asset_url | resize_url: width: 280, height: 280, mode: "crop" }}" alt="{{ Model.ContentItem.DisplayText }}">
+    {% endif %}
+    <div>
+        <p class="text-uppercase small fw-bold text-muted mb-1">{{ "Landlord" | t }}</p>
+        <h1 class="mb-1">{{ Model.ContentItem.DisplayText }}</h1>
+        {% if average %}
+            {% shape "RatingStars", rating: average, count: reviews.size %}
+        {% else %}
+            <span class="text-muted">{{ "No reviews yet" | t }}</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-5">
+    <div class="col-lg-7">
+        {{ Model.Content | shape_render }}
+
+        <h2 class="h4 mt-5 mb-3">{{ "What students say" | t }}</h2>
+        {% for review in reviews %}
+            <div class="ff-review">
+                {% shape "RatingStars", rating: review.Content.Review.Rating.Value %}
+                <p class="mb-1">{{ review.Content.Review.Comment.Text }}</p>
+                <small class="text-muted">&mdash; {{ review.Content.Review.ReviewerName.Text }}, {{ review.PublishedUtc | local | date: "%Y-%m-%d" }}</small>
+            </div>
+        {% else %}
+            <p class="text-muted">{{ "Be the first to review this landlord." | t }}</p>
+        {% endfor %}
+
+        {% shape "ReviewForm", landlord_id: landlordId %}
+    </div>
+    <aside class="col-lg-5">
+        <div class="card card-body">
+            <h2 class="h5">{{ "Contact" | t }}</h2>
+            <p class="mb-1"><i class="fa-solid fa-phone me-2"></i>{{ Model.ContentItem.Content.Landlord.Phone.Text }}</p>
+            <p class="mb-0"><i class="fa-solid fa-envelope me-2"></i>{{ Model.ContentItem.Content.Landlord.Email.Text }}</p>
+        </div>
+        <h2 class="h5 mt-4">{{ "Flats from this landlord" | t }}</h2>
+        {% for listing in listings %}
+            {% shape "ListingCard", listing: listing %}
+        {% else %}
+            <p class="text-muted">{{ "No active listings." | t }}</p>
+        {% endfor %}
+    </aside>
+</div>

@@ -1,0 +1,6 @@
+@model LatestListingsWidgetViewModel
+<div class="mb-3" asp-validation-class-for="Count">
+    <label asp-for="Count" class="form-label">@T["Number of listings to show"]</label>
+    <input asp-for="Count" type="number" min="1" max="12" class="form-control" />
+    <span asp-validation-for="Count" class="text-danger"></span>
+</div>

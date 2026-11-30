@@ -1,0 +1,9 @@
+@model FlatFinder.Module.Filters.ScamWarningBanner
+@* Part 33: this shape is injected into the layout's "Banner" zone by ScamWarningFilter. *@
+<div class="ff-banner" role="note">
+    <div class="container">
+        <strong>@T["Stay safe:"]</strong>
+        @T["never pay a deposit before you have seen the flat and signed a contract."]
+        <span class="ff-banner__count">@T["{0} verified listings online", Model.ListingCount]</span>
+    </div>
+</div>

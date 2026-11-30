@@ -1,0 +1,46 @@
+@model ModerationViewModel
+@{
+    // Admin page (Part 36/37): reviews waiting for approval.
+    var huf = CultureInfo.InvariantCulture;
+}
+<zone Name="Title"><h1>@RenderTitleSegments(T["Review moderation"])</h1></zone>
+
+<p class="text-muted">
+    @T["Reviews written by students are saved as drafts. Approving publishes them on the landlord's page; rejecting deletes them."]
+</p>
+
+@if (Model.PendingReviews.Count == 0)
+{
+    <div class="alert alert-success">@T["Nothing to moderate. All reviews have been handled."]</div>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var item in Model.PendingReviews)
+        {
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <div class="fw-bold">
+                            @(item.ReviewerName ?? item.Review.Author)
+                            <span class="text-warning ms-1">@(new string('★', (int)(item.Rating ?? 0)))</span>
+                        </div>
+                        <div class="small text-muted">
+                            @T["About:"] @(item.Landlord?.DisplayText ?? T["(unknown landlord)"].Value)
+                            · @item.Review.CreatedUtc?.ToString("yyyy-MM-dd HH:mm", huf)
+                        </div>
+                        <p class="mb-0 mt-2">@item.Comment</p>
+                    </div>
+                    <div class="d-flex gap-2 flex-shrink-0">
+                        <form asp-action="Approve" asp-controller="Moderation" asp-area="FlatFinder.Module" asp-route-id="@item.Review.ContentItemId" method="post">
+                            <button type="submit" class="btn btn-success btn-sm">@T["Approve"]</button>
+                        </form>
+                        <form asp-action="Reject" asp-controller="Moderation" asp-area="FlatFinder.Module" asp-route-id="@item.Review.ContentItemId" method="post">
+                            <button type="submit" class="btn btn-danger btn-sm">@T["Reject"]</button>
+                        </form>
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,8 @@
+{% comment %} Pages are built from widgets with the Flow part (Part 4). {% endcomment %}
+{% unless Model.ContentItem.Content.Page.HideTitle.Value %}
+<div class="ff-page-head">
+    <h1>{{ Model.ContentItem.DisplayText }}</h1>
+</div>
+{% endunless %}
+{% shape_remove_item Model.Content "TitlePart" %}
+{{ Model.Content | shape_render }}

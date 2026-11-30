@@ -1,0 +1,6 @@
+{% comment %} Part 23: ad-hoc shape. Usage: {% shape "RatingStars", rating: 4.5, count: 3 %} {% endcomment %}
+{% assign rounded = Model.Rating | round %}
+<span class="ff-stars" title="{{ Model.Rating }} / 5">
+    {% for i in (1..5) %}{% if i <= rounded %}★{% else %}☆{% endif %}{% endfor %}
+</span>
+{% if Model.Count %}<span class="text-muted small">({{ Model.Rating }} &middot; {{ Model.Count }} {{ "reviews" | t }})</span>{% endif %}

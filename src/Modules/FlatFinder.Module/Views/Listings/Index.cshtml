@@ -1,0 +1,68 @@
+@model ListingsIndexViewModel
+@{
+    // Front-end page served by ListingsController at /listings.
+    RenderTitleSegments(T["Find a flat"]);
+}
+<div class="ff-page-head">
+    <h1>@T["Find a flat"]</h1>
+    <p class="lead">@T["Filter verified listings by price, type and district."]</p>
+</div>
+
+<form method="get" action="~/listings" class="ff-filter card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="MaxRent">@T["Max. rent (HUF / month)"]</label>
+            <input class="form-control" id="MaxRent" name="MaxRent" type="number" min="0" step="10000" value="@Model.Filter.MaxRent" placeholder="200000" />
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="RoomType">@T["Type"]</label>
+            <select class="form-select" id="RoomType" name="RoomType">
+                <option value="">@T["Any"]</option>
+                @foreach (var roomType in Model.RoomTypes)
+                {
+                    <option value="@roomType" selected="@(roomType == Model.Filter.RoomType)">@T[roomType]</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="DistrictId">@T["District"]</label>
+            <select class="form-select" id="DistrictId" name="DistrictId">
+                <option value="">@T["Any district"]</option>
+                @foreach (var district in Model.Districts)
+                {
+                    <option value="@district.Key" selected="@(district.Key == Model.Filter.DistrictId)">@district.Value</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="FurnishedOnly" name="FurnishedOnly" value="true" checked="@Model.Filter.FurnishedOnly" />
+                <label class="form-check-label" for="FurnishedOnly">@T["Furnished"]</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="PetsAllowed" name="PetsAllowed" value="true" checked="@Model.Filter.PetsAllowed" />
+                <label class="form-check-label" for="PetsAllowed">@T["Pets allowed"]</label>
+            </div>
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button class="btn btn-primary" type="submit">@T["Search"]</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Listings.Count == 0)
+{
+    <p class="alert alert-info">@T["No listings match these filters. Try a higher rent or another district."]</p>
+}
+else
+{
+    <p class="text-muted">@T["{0} listing(s) found", Model.Listings.Count]</p>
+    <div class="row g-4">
+        @foreach (var listing in Model.Listings)
+        {
+            <div class="col-md-6 col-lg-4">
+                @await DisplayAsync(listing)
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,17 @@
+{% comment %}
+    Part 23: an ad-hoc shape. It has no driver or C# class, only this template.
+    Used as: {% shape "ListingCard", listing: someContentItem %}
+{% endcomment %}
+{% assign listing = Model.Listing %}
+{% assign photo = listing.Content.Listing.Photos.Paths | first %}
+<a class="ff-mini" href="{{ listing | display_url }}">
+    {% if photo %}
+        <img src="{{ photo | asset_url | resize_url: width: 168, height: 120, mode: "crop" }}" alt="" loading="lazy">
+    {% else %}
+        <img src="{{ "flatfinder/no-photo.svg" | asset_url }}" alt="" loading="lazy">
+    {% endif %}
+    <span>
+        {{ listing.DisplayText }}<br>
+        <small>{{ listing.Content.ListingPart.MonthlyRent | format_number: "N0", "hu-HU" }} HUF {{ "/ month" | t }}</small>
+    </span>
+</a>

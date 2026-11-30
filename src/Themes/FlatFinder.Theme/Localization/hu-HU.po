@@ -1,0 +1,135 @@
+# Flat Finder Theme
+# Hungarian translations (Part 21: localizing templates with .po files).
+msgid ""
+msgstr ""
+"Language: hu-HU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "/ month"
+msgstr "/ hó"
+
+msgid "About this place"
+msgstr "A lakásról"
+
+msgid "All districts"
+msgstr "Összes kerület"
+
+msgid "All listings"
+msgstr "Összes hirdetés"
+
+msgid "Articles"
+msgstr "Cikkek"
+
+msgid "Be the first to review this landlord."
+msgstr "Legyél te az első, aki értékeli ezt a főbérlőt."
+
+msgid "Browse listings"
+msgstr "Hirdetések böngészése"
+
+msgid "Budapest districts where students usually look for a flat."
+msgstr "Budapesti kerületek, ahol a diákok általában albérletet keresnek."
+
+msgid "Contact"
+msgstr "Kapcsolat"
+
+msgid "Dashboard"
+msgstr "Vezérlőpult"
+
+msgid "FAQ"
+msgstr "GYIK"
+
+msgid "Flats from this landlord"
+msgstr "A főbérlő további lakásai"
+
+msgid "Landlord"
+msgstr "Főbérlő"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Listings in this district"
+msgstr "Hirdetések ebben a kerületben"
+
+msgid "Log in"
+msgstr "Bejelentkezés"
+
+msgid "Log out"
+msgstr "Kijelentkezés"
+
+msgid "No active listings."
+msgstr "Nincs aktív hirdetés."
+
+msgid "No listings in this district right now."
+msgstr "Ebben a kerületben jelenleg nincs hirdetés."
+
+msgid "No reviews yet"
+msgstr "Még nincs értékelés"
+
+msgid "Page not found"
+msgstr "Az oldal nem található"
+
+msgid "Search flats, landlords and guides"
+msgstr "Keresés lakások, főbérlők és útmutatók között"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Semester project, Óbuda University"
+msgstr "Féléves projekt, Óbudai Egyetem"
+
+msgid "Sign up"
+msgstr "Regisztráció"
+
+msgid "There are no such results."
+msgstr "Nincs találat."
+
+msgid "This flat might already be rented. Have a look at the newest listings instead:"
+msgstr "Lehet, hogy ezt a lakást már kiadták. Nézd meg inkább a legújabb hirdetéseket:"
+
+msgid "Toggle navigation"
+msgstr "Navigáció megnyitása"
+
+msgid "What students say"
+msgstr "Mit mondanak a diákok"
+
+msgid "reviews"
+msgstr "értékelés"
+
+msgid "Home"
+msgstr "Főoldal"
+
+msgid "Find a flat"
+msgstr "Lakáskeresés"
+
+msgid "Districts"
+msgstr "Kerületek"
+
+msgid "Housing guide"
+msgstr "Albérlet útmutató"
+
+msgid "About"
+msgstr "Rólunk"
+msgid "Find your room in Budapest without the scams"
+msgstr "Találd meg a szobád Budapesten, csalók nélkül"
+
+msgid "Verified listings, honest landlord reviews from students and viewing requests in one click."
+msgstr "Ellenőrzött hirdetések, őszinte diákvélemények a főbérlőkről és lakásnézés egy kattintással."
+
+msgid "Browse flats"
+msgstr "Lakások böngészése"
+
+msgid "Explore districts"
+msgstr "Kerületek felfedezése"
+
+msgid "Welcome back, {0}!"
+msgstr "Üdv újra, {0}!"
+
+msgid "Found a good landlord? Leave a review on their profile to help other students."
+msgstr "Jó főbérlőt találtál? Írj értékelést a profiljára, hogy segíts más diákoknak."
+
+msgid "Continue searching"
+msgstr "Keresés folytatása"
+
+msgid "Budget picks under 150 000 HUF"
+msgstr "Olcsó ajánlatok 150 000 Ft alatt"
+

@@ -1,0 +1,45 @@
+@using Microsoft.AspNetCore.Authorization
+@using FlatFinder.Module.Permissions
+@inject IAuthorizationService AuthorizationService
+@{
+    // Ad-hoc shape (Part 23) rendered from the theme's Landlord template:
+    // {% shape "ReviewForm", landlord_id: Model.ContentItem.ContentItemId %}
+    string landlordId = Model.LandlordId;
+    var canReview = await AuthorizationService.AuthorizeAsync(User, FlatFinderPermissions.SubmitReviews);
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<section class="ff-review-form card">
+    <div class="card-body">
+        <h2 class="h5">@T["Rate this landlord"]</h2>
+        @if (canReview)
+        {
+            <form asp-route="FlatFinder.SubmitReview" asp-route-contentItemId="@landlordId" method="post">
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <div class="mb-2">
+                    <label class="form-label" for="ff-rating">@T["Rating"]</label>
+                    <select class="form-select" id="ff-rating" name="Rating" required>
+                        @for (var i = 5; i >= 1; i--)
+                        {
+                            <option value="@i">@(new string('★', i)) (@i)</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="ff-comment">@T["Your experience"]</label>
+                    <textarea class="form-control" id="ff-comment" name="Comment" rows="4" minlength="10" maxlength="1500" required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">@T["Submit review"]</button>
+                <p class="form-text mb-0">@T["Reviews are published after a moderator checks them."]</p>
+            </form>
+        }
+        else if (User.Identity?.IsAuthenticated == true)
+        {
+            <p class="mb-0">@T["Only students can write reviews."]</p>
+        }
+        else
+        {
+            <p class="mb-2">@T["Log in as a student to write a review."]</p>
+            <a class="btn btn-outline-primary" href="~/Login?ReturnUrl=@Uri.EscapeDataString(returnUrl)">@T["Log in"]</a>
+        }
+    </div>
+</section>

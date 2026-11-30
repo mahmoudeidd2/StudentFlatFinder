@@ -1,0 +1,38 @@
+@model ListingPartViewModel
+@{
+    // A second shape created by the same driver, shown under the facts on the listing page.
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<section class="ff-viewing card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T["Request a viewing"]</h2>
+        @if (Model.CanRequestViewing)
+        {
+            <form asp-route="FlatFinder.RequestViewing" asp-route-contentItemId="@Model.ContentItem.ContentItemId" method="post">
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <div class="mb-2">
+                    <label class="form-label" for="ff-name">@T["Your name"]</label>
+                    <input class="form-control" id="ff-name" name="Name" required maxlength="80" value="@User.Identity?.Name" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="ff-email">@T["Email"]</label>
+                    <input class="form-control" id="ff-email" name="Email" type="email" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="ff-date">@T["Preferred date"]</label>
+                    <input class="form-control" id="ff-date" name="PreferredDate" type="date" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="ff-message">@T["Message to the landlord"]</label>
+                    <textarea class="form-control" id="ff-message" name="Message" rows="3" maxlength="1000"></textarea>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">@T["Send request"]</button>
+            </form>
+        }
+        else
+        {
+            <p class="mb-2">@T["Log in to contact the landlord and book a viewing."]</p>
+            <a class="btn btn-outline-primary w-100" href="~/Login?ReturnUrl=@Uri.EscapeDataString(returnUrl)">@T["Log in"]</a>
+        }
+    </div>
+</section>

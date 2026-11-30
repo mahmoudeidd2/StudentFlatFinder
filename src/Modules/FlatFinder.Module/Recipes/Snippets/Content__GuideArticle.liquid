@@ -1,0 +1,21 @@
+{% comment %}
+    Admin template (Templates module): edit it under Design > Templates without touching the theme.
+    Also runs the SQL query "BudgetListings" (Part 16) to suggest cheap flats next to every article.
+{% endcomment %}
+{% assign guide = Model.ContentItem | container %}
+{% assign budget = Queries.BudgetListings | query: maxRent: 150000, limit: 3 %}
+<div class="row g-5">
+    <article class="col-lg-8">
+        <div class="ff-page-head">
+            <a href="{{ guide | display_url }}" class="small">&larr; {{ guide.DisplayText }}</a>
+            <h1 class="mt-2">{{ Model.ContentItem.DisplayText }}</h1>
+        </div>
+        {{ Model.Content.HtmlBodyPart | shape_render }}
+    </article>
+    <aside class="col-lg-4 pt-lg-5">
+        <h2 class="h5">{{ "Budget picks under 150 000 HUF" | t }}</h2>
+        {% for listing in budget %}
+            {% shape "ListingCard", listing: listing %}
+        {% endfor %}
+    </aside>
+</div>

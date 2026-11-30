@@ -1,0 +1,5 @@
+<div class="ff-page-head">
+    <a href="{{ '~/districts' | href }}" class="small">&larr; {{ "All districts" | t }}</a>
+    <h1 class="mt-2">{{ Model.ContentItem.DisplayText }}</h1>
+</div>
+{{ Model.Content | shape_render }}

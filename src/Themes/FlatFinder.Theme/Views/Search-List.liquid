@@ -1,0 +1,12 @@
+<div class="ff-page-head">
+    {% assign search = "Search" | t %}
+    <h1>{% page_title search %}</h1>
+</div>
+{{ Model.SearchForm | shape_render }}
+{% unless Model.SearchResults %}
+    {% if Model.Terms %}
+        {% helper "span", validation_for: "Terms", class: "alert alert-danger d-block" %}
+    {% endif %}
+{% endunless %}
+{{ Model.SearchResults | shape_render }}
+{{ Model.Pager | shape_render }}

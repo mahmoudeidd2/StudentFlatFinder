@@ -1,0 +1,12 @@
+@model ListingPartViewModel
+@{
+    var huf = CultureInfo.GetCultureInfo("hu-HU");
+}
+<div class="ff-card__facts">
+    <strong class="ff-card__price">@Model.MonthlyRent.ToString("N0", huf) HUF</strong>
+    <span class="text-muted">@T["/ month"] · @T[Model.RoomType ?? "Room"] · @Model.SizeSquareMeters m²</span>
+    @if (Model.IsFurnished)
+    {
+        <span class="badge text-bg-light">@T["Furnished"]</span>
+    }
+</div>

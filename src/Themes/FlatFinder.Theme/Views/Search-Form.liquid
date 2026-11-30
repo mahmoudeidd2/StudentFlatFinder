@@ -1,0 +1,8 @@
+{% assign index = Model.Index | default: '' %}
+{% if index == '' %}{% assign path = '~/search' %}{% else %}{% assign path = '~/search/' | append: index %}{% endif %}
+<form action="{{ path | href }}" method="get" class="my-4">
+    <div class="input-group input-group-lg">
+        <input name="Terms" type="text" class="form-control" value="{{ Model.Terms }}" placeholder="{{ "Search flats, landlords and guides" | t }}" autofocus />
+        <button type="submit" class="btn btn-primary">{{ "Search" | t }}</button>
+    </div>
+</form>

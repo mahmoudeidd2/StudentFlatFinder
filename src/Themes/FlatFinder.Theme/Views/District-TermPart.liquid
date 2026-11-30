@@ -1,0 +1,12 @@
+{% comment %} Part 7: a District term page lists every listing tagged with this district (TermPart shape). {% endcomment %}
+<p class="text-muted">{{ "Listings in this district" | t }}</p>
+<div class="row g-4">
+    {% for item in Model.ContentItems %}
+        <div class="col-md-6 col-lg-4">
+            {{ item | shape_build_display: "Summary" | shape_render }}
+        </div>
+    {% else %}
+        <p class="alert alert-info">{{ "No listings in this district right now." | t }}</p>
+    {% endfor %}
+</div>
+{{ Model.Pager | shape_render }}

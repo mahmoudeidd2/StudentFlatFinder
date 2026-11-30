@@ -1,0 +1,87 @@
+{% comment %}
+    Part 21: the theme's Layout. Every page is rendered inside it.
+    Zones used: Header, Banner, Messages, Content (render_body), Sidebar, CallToAction, Footer.
+    Static text goes through the "t" filter, translations live in Localization/hu.po.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ Culture.Name }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
+    {% resources type: "Meta" %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    {% style name: "font-awesome", version: "7" %}
+    {% style name: "flatfinder" %}
+    {% script name: "bootstrap", version: "5", at: "Foot" %}
+    {% resources type: "HeadScript" %}
+    {% resources type: "HeadLink" %}
+    {% resources type: "Stylesheet" %}
+</head>
+<body dir="{{ Culture.Dir }}">
+    <nav class="navbar navbar-expand-lg ff-nav">
+        <div class="container">
+            <a class="ff-brand" href="{{ '~/' | href }}">Student <span>Flat</span> Finder</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ffNav" aria-controls="ffNav" aria-expanded="false" aria-label="{{ "Toggle navigation" | t }}">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="ffNav">
+                {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu", cache_context: "user.roles" %}
+
+                <div class="d-flex align-items-center gap-3 ms-lg-3">
+                    <div class="ff-lang" aria-label="{{ "Language" | t }}">
+                        <a href="{{ "en-US" | switch_culture_url }}" class="{% if Culture.Name == "en-US" %}active{% endif %}">EN</a>
+                        <a href="{{ "hu-HU" | switch_culture_url }}" class="{% if Culture.Name == "hu-HU" %}active{% endif %}">HU</a>
+                    </div>
+                    {% if User.Identity.IsAuthenticated %}
+                        {% assign canAdmin = User | has_permission: "AccessAdminPanel" %}
+                        {% if canAdmin %}
+                            <a class="btn btn-sm btn-outline-primary" href="{{ '~/Admin' | href }}">{{ "Dashboard" | t }}</a>
+                        {% endif %}
+                        <form action="{{ '~/Users/LogOff' | href }}" method="post" class="m-0">
+                            {% antiforgerytoken %}
+                            <button type="submit" class="btn btn-sm btn-link text-decoration-none">{{ "Log out" | t }} ({{ User.Identity.Name }})</button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-sm btn-link text-decoration-none" href="{{ '~/Login' | href }}">{{ "Log in" | t }}</a>
+                        <a class="btn btn-sm btn-primary" href="{{ '~/Register' | href }}">{{ "Sign up" | t }}</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% render_section "Banner", required: false %}
+    {% render_section "Header", required: false %}
+
+    <main class="container">
+        <div class="ff-messages">
+            {% render_section "Messages", required: false %}
+        </div>
+
+        {% if Model.Sidebar %}
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    {% render_body %}
+                </div>
+                <aside class="col-lg-4 pt-lg-5">
+                    {% render_section "Sidebar", required: false %}
+                </aside>
+            </div>
+        {% else %}
+            {% render_body %}
+        {% endif %}
+        {% render_section "CallToAction", required: false %}
+    </main>
+
+    <footer class="ff-footer">
+        <div class="container">
+            {% render_section "Footer", required: false %}
+            <p class="small mb-0 mt-3">&copy; {{ "now" | date: "%Y" }} Student Flat Finder &middot; {{ "Semester project, Óbuda University" | t }} &middot; GN2THR</p>
+        </div>
+    </footer>
+
+    {% resources type: "FootScript" %}
+</body>
+</html>

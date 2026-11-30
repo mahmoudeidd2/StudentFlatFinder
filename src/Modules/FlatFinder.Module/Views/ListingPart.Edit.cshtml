@@ -1,0 +1,47 @@
+@model ListingPartViewModel
+@* Part 29: admin editor of the ListingPart. Validation messages come from the driver's UpdateAsync. *@
+<fieldset class="ff-listing-editor">
+    <div class="row">
+        <div class="col-md-4 mb-3" asp-validation-class-for="MonthlyRent">
+            <label asp-for="MonthlyRent" class="form-label">@T["Monthly rent (HUF)"]</label>
+            <input asp-for="MonthlyRent" type="number" min="0" step="1000" class="form-control" />
+            <span asp-validation-for="MonthlyRent" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3" asp-validation-class-for="Deposit">
+            <label asp-for="Deposit" class="form-label">@T["Deposit (HUF)"]</label>
+            <input asp-for="Deposit" type="number" min="0" step="1000" class="form-control" />
+            <span asp-validation-for="Deposit" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3" asp-validation-class-for="SizeSquareMeters">
+            <label asp-for="SizeSquareMeters" class="form-label">@T["Size (m²)"]</label>
+            <input asp-for="SizeSquareMeters" type="number" min="5" max="500" class="form-control" />
+            <span asp-validation-for="SizeSquareMeters" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3" asp-validation-class-for="RoomType">
+            <label asp-for="RoomType" class="form-label">@T["Type"]</label>
+            <select asp-for="RoomType" class="form-select">
+                @foreach (var roomType in Model.RoomTypes)
+                {
+                    <option value="@roomType" selected="@(roomType == Model.RoomType)">@T[roomType]</option>
+                }
+            </select>
+            <span asp-validation-for="RoomType" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="AvailableFrom" class="form-label">@T["Available from"]</label>
+            <input asp-for="AvailableFrom" type="date" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3 pt-md-4">
+            <div class="form-check">
+                <input asp-for="IsFurnished" class="form-check-input" />
+                <label asp-for="IsFurnished" class="form-check-label">@T["Furnished"]</label>
+            </div>
+            <div class="form-check">
+                <input asp-for="PetsAllowed" class="form-check-input" />
+                <label asp-for="PetsAllowed" class="form-check-label">@T["Pets allowed"]</label>
+            </div>
+        </div>
+    </div>
+</fieldset>
